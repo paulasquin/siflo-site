@@ -209,7 +209,7 @@ export const STRINGS = {
     'fq.14q': 'Where does the map data come from?', 'fq.14a': 'OpenStreetMap, IGN, swisstopo, Copernicus, Météo-France and its neighbours, Skitourenguru, Grottocenter. It’s all on the <a href="sources/">Sources</a> page.',
     'fq.1q': 'Do I need a network to use Siflo?', 'fq.1a': 'No. Phones talk to each other directly. The internet only links up a scattered group, as soon as one member has signal.',
     'fq.3q': 'Does it drain the battery?', 'fq.3a': 'About 2% a day, measured on a Pixel 10. There is a battery-saving mode too.',
-    'fq.4q': 'Are my messages private?', 'fq.4a': 'Yes, end-to-end encrypted. Only the nearby channel and the public SOS can be read by all, and they are signed. Details in the <a href="privacy/">privacy policy</a>.',
+    'fq.4q': 'Are my messages private?', 'fq.4a': 'Yes, end-to-end encrypted. Only the nearby channel and the public SOS can be read by all, and they are signed. No ad or analytics trackers. Details in the <a href="privacy/">privacy policy</a>.',
     'fq.5q': 'Can iPhones and Android phones be in the same group?', 'fq.5a': 'Yes, with or without a network. A nearby Android brings long-range Bluetooth to the whole group.',
     'fq.8q': 'Does Siflo work on my watch?', 'fq.8a': 'Yes, with your phone nearby: Apple Watch, Garmin, Amazfit, and Wear OS soon. A Garmin inReach can write to the group too.',
     'fq.9q': 'What is a LoRa radio for?', 'fq.9a': 'To reach further, with an off-the-shelf Meshtastic device. Messages, signals and SOS, no photos or voice notes. Details in the <a href="labs/">Labs</a>.',
