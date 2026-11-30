@@ -1,6 +1,6 @@
 siflo-relays 1
-issued 1796057278
-https://siflo--siflo-relay-us-east-web.us-east.modal.direct
+issued 1796072407
+https://siflo--siflo-relay-eu-west-web.eu-west.modal.direct
 https://siflo--siflo-relay-web.modal.run
 https://guardia--siflo-relay-web.us-east.modal.run
-sig 0565ec02aed82754b4b02cae78ae8167b1091d3b5bedf4cf6c898b0c5a5b2e32be578d69b665af1496bdebba643863910e30fb5f5abc4df431560980599f6000
+sig a6379911b51a6ee4c63877f6747f20e159e677d47a61c271e16d3b8f9f4fe3bd38775804756301e4dad11c66371cd4d7704b1b74cf02b40e853d07616c886704
