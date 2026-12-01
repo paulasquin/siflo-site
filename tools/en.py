@@ -1,10 +1,10 @@
-"""Builds the English pages en/index.html and en/labs/index.html from the French ones and the English strings.
+"""Builds the English pages en/index.html, en/labs/index.html and en/charte/index.html from the French ones and the English strings.
 
-The French page is the source; the English copy lives in js/strings.js and js/labs-strings.js (`static`, keyed by
+The French page is the source; the English copy lives in js/strings.js, js/labs-strings.js and js/charte-strings.js (`static`, keyed by
 data-i18n). Each English page is the French one with that copy written in, its own address (canonical, og:url, the
-JSON-LD url) and every relative link rewritten for its folder: the home page and Labs stay in /en/, everything else
+JSON-LD url) and every relative link rewritten for its folder: the home page, Labs and the brand guidelines stay in /en/, everything else
 (assets, privacy policy, /get) points back to the shared files. Its scripts still apply the same strings at run time.
-Run it after any change to index.html, labs/index.html or their English strings:
+Run it after any change to index.html, labs/index.html, charte/index.html or their English strings:
 
     python3 tools/en.py
 """
@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://siflo.app"
-PAGES = [("index.html", "/", "js/strings.js", "STRINGS"), ("labs/index.html", "/labs/", "js/labs-strings.js", "LABS_STRINGS")]
+PAGES = [("index.html", "/", "js/strings.js", "STRINGS"), ("labs/index.html", "/labs/", "js/labs-strings.js", "LABS_STRINGS"),
+         ("charte/index.html", "/charte/", "js/charte-strings.js", "CHARTE_STRINGS")]
 URL_ATTRS = r"href|src|poster|data-full|data-src-fr|data-src-en|data-poster-en|data-en-src"
 
 
@@ -69,7 +70,7 @@ def rewrite_urls(s: str, fr_dir: str, en_dir: str) -> str:
         path, sep, rest = re.match(r"^([^?#]*)([?#]?)(.*)$", u).groups()
         absolute = posixpath.normpath(posixpath.join(fr_dir, path)) + ("/" if path.endswith("/") or path in ("", ".", "./") else "")
         absolute = absolute.replace("//", "/")
-        if absolute == "/" or absolute.startswith(("/labs/", "/sources/")):
+        if absolute == "/" or absolute.startswith(("/labs/", "/sources/", "/charte/")):
             absolute = "/en" + absolute
         rel = posixpath.relpath(absolute, en_dir) + ("/" if absolute.endswith("/") else "")
         rel = "./" if rel in (".", "./") else rel.replace("//", "/")

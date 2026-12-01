@@ -2,7 +2,7 @@
 Usage: shot.py out_prefix act s1 s2 ... [--ui] [--w=1440 --h=900] [--url=http://127.0.0.1:8792/] [--lang=fr] [--activity=canyon|mountain|cave] [--wait=2500]
 s = panel coordinate of the act (0 = first card centred, 1 = second card…). Without --ui the page
 text is hidden and the act is forced to that position; with --ui the page is scrolled there.
-act may also be a CSS selector of a plain section (e.g. '#film'), shot with --ui."""
+act may also be a CSS selector of a plain section (e.g. '#film'), shot with --ui; --url may be another page (e.g. /charte/)."""
 import asyncio, sys
 from playwright.async_api import async_playwright
 
@@ -21,13 +21,13 @@ async def main():
         pg.on('console', lambda m: logs.append(f'{m.type}: {m.text}') if m.type in ('error', 'warning') else None)
         pg.on('pageerror', lambda e: logs.append(f'PAGEERROR: {e}'))
         await pg.goto(flags.get('url', 'http://127.0.0.1:8792/') + f"?debug&lang={flags.get('lang', 'fr')}&activity={flags.get('activity', 'canyon')}", wait_until='load')
-        await pg.wait_for_function("window.__kit && document.getElementById('loader').classList.contains('done')", timeout=120000)
+        await pg.wait_for_function("!document.getElementById('loader') || window.__kit && document.getElementById('loader').classList.contains('done')", timeout=120000)
         await pg.wait_for_timeout(1800)
         if 'ui' not in flags:
             await pg.add_style_tag(content='main,.topnav,.footer,.grain,.scroll-progress{visibility:hidden!important}')
         for i, s in enumerate(ps):
             if act.startswith('#'):
-                await pg.evaluate(f"(() => {{ const el = document.querySelector('{act}'); const y = el.offsetTop + {float(s)} * el.offsetHeight; __kit.lenis ? __kit.lenis.scrollTo(y, {{ immediate: true, force: true }}) : scrollTo(0, y); }})()")
+                await pg.evaluate(f"(() => {{ const el = document.querySelector('{act}'); const y = el.offsetTop + {float(s)} * el.offsetHeight; window.__kit?.lenis ? __kit.lenis.scrollTo(y, {{ immediate: true, force: true }}) : scrollTo(0, y); }})()")
             else:
                 await pg.evaluate(f"""(() => {{
                   const B = window.__kit, a = B.acts['{act}'], m = a.marks, s = {float(s)};
