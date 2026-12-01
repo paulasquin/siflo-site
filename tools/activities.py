@@ -6,8 +6,9 @@ The page is the home page with the activity set before first paint (<html data-p
 texts written in (js/activity-data.js: COPY for the copy, PAGES for the address, title and
 descriptions), the sections of the other identities left out (data-only, a list of identities), its own canonical
 address, hreflang pair, social image (assets/og-<activity>.jpg, made by tools/og.py) and every
-relative link rewritten for its folder. It runs tools/en.py first. Run it after any change to
-index.html, the English strings or js/activity-data.js:
+relative link rewritten for its folder, without the home page's partners row. It runs
+tools/partners.py and tools/en.py first. Run it after any change to index.html, the English
+strings, js/activity-data.js or assets/partenaires/partenaires.json:
 
     python3 tools/activities.py
 """
@@ -21,6 +22,7 @@ from datetime import date
 from pathlib import Path
 
 import en
+import partners
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = en.SITE
@@ -92,6 +94,7 @@ def build(act: str, lang: str, d: dict) -> Path:
     s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s, flags=re.S)
     s = en.replace_inner(s, "data-i18n", d["COPY"][act][lang])
     s = drop_others(s, act)
+    s = partners.strip(s)
     s = rewrite(s, home, page["path"])
     out = ROOT / page["path"].strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -118,6 +121,7 @@ def sitemap(d: dict) -> None:
 
 
 if __name__ == "__main__":
+    partners.main()
     for p in en.PAGES:
         print(en.build(*p).relative_to(ROOT))
     d = data()

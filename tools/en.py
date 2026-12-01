@@ -4,6 +4,7 @@ The French page is the source; the English copy lives in js/strings.js, js/labs-
 data-i18n). Each English page is the French one with that copy written in, its own address (canonical, og:url, the
 JSON-LD url) and every relative link rewritten for its folder: the home page, Labs and the brand guidelines stay in /en/, everything else
 (assets, privacy policy, /get) points back to the shared files. Its scripts still apply the same strings at run time.
+The partners row of the home page comes from assets/partenaires/partenaires.json (tools/partners.py).
 Run it after any change to index.html, labs/index.html, charte/index.html or their English strings:
 
     python3 tools/en.py
@@ -15,6 +16,8 @@ import posixpath
 import re
 import subprocess
 from pathlib import Path
+
+import partners
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://siflo.app"
@@ -107,6 +110,9 @@ def build(src: str, path: str, module: str, name: str) -> Path:
     s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s, flags=re.S)
 
     s = replace_inner(s, "data-i18n", st)
+    if src == "index.html":
+        partners_ = partners.load()
+        s = partners.write(s, lambda indent: partners.footer(partners_, "en", indent))
     s = set_attr(s, "data-i18n-aria", "aria-label", st)
     s = set_attr(s, "data-i18n-alt", "alt", st)
     s = set_attr(s, "data-i18n-badge", "data-badge", st)
