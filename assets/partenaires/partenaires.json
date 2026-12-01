@@ -1,0 +1,14 @@
+{
+  "titre": {"fr": "Ils nous accompagnent", "en": "With support from"},
+  "partenaires": [
+    {
+      "nom": "OVHcloud",
+      "logo": "ovhcloud-blanc.svg",
+      "couleur": "officielle",
+      "largeur": 120,
+      "mention": {"fr": "Projet accompagné par le programme OVHcloud Startup", "en": "Project supported by the OVHcloud Startup Program"},
+      "lien": {"fr": "https://startup.ovhcloud.com/fr/", "en": "https://startup.ovhcloud.com/en/"},
+      "marque": {"fr": "OVHcloud est une marque d’OVH SAS.", "en": "OVHcloud is a trademark of OVH SAS."}
+    }
+  ]
+}

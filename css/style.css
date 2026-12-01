@@ -573,6 +573,13 @@ main { position: relative; z-index: 2; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; }
 .footer nav a { color: var(--ink-2); text-decoration: none; }
 .footer nav a:hover { color: var(--accent-2); }
+/* partners (tools/partners.py): official logos are never recoloured (OVHcloud's guidelines), the mention takes the hover */
+.partners { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.footer .partners-title { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.partners ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; }
+.partners a { display: flex; align-items: center; gap: 14px; color: var(--ink-3); font-size: 12.5px; line-height: 1.35; text-decoration: none; }
+.partners img, .partners svg { display: block; flex: none; }
+.partners a:hover span { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
 
 /* lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(var(--bg-rgb), .93); backdrop-filter: blur(8px); padding: 60px 80px; }
@@ -632,6 +639,8 @@ main { position: relative; z-index: 2; }
   .map-tiles .feature h3 { font-size: 16px; margin: 0; align-self: end; }
   .map-tiles .feature p { font-size: 14px; }
   .hero-kpis { gap: 12px 22px; }
+  .partners, .partners ul { flex-direction: column; align-items: flex-start; }
+  .partners a { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
