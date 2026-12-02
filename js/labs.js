@@ -132,16 +132,19 @@ function render() {
   }).join('');
 }
 
-/** Self-hosted film (no third-party request): the source is attached on the first click. */
+/** The film: the self-hosted poster until a click, then the YouTube player in its place (no request to YouTube before),
+ *  as the home page's hero. The films are on Siflo's channel (@sifloapp), not on this site. */
 function setupFilm() {
   const box = document.getElementById('fv-film'), video = box.querySelector('video');
   if (LANG !== 'fr') video.poster = video.dataset.posterEn;
   box.querySelector('.film-play').addEventListener('click', () => {
-    if (!video.src) video.src = video.dataset[LANG === 'fr' ? 'srcFr' : 'srcEn'];
-    video.controls = true;
-    video.play();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${video.dataset[LANG === 'fr' ? 'ytFr' : 'ytEn']}?autoplay=1&playsinline=1&rel=0`;
+    f.title = document.querySelector('#fv-film').closest('.fv-film').querySelector('h3').textContent;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    box.replaceChildren(f);
     box.classList.add('playing');
-  });
+  }, { once: true });
 }
 
 function renderVerification() {
