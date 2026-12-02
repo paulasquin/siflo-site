@@ -123,7 +123,7 @@
 .fv-film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: clamp(40px, 6vh, 64px); }
 .fv-film-text > p:last-child { margin: 0; color: var(--ink-2); }
 .fv-film-player { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 100px -50px rgba(var(--accent-rgb), .55); }
-.fv-film-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg); }
+.fv-film-player video, .fv-film-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg); border: 0; }
 .fv-anim { margin-bottom: clamp(28px, 4vh, 44px); }
 .honest.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 1100px) { .honest.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
