@@ -1,6 +1,7 @@
 siflo-relays 1
-issued 1796072407
+issued 1796294433
+https://ovh-gra.relay.siflo.app
 https://siflo--siflo-relay-eu-west-web.eu-west.modal.direct
 https://siflo--siflo-relay-web.modal.run
 https://guardia--siflo-relay-web.us-east.modal.run
-sig a6379911b51a6ee4c63877f6747f20e159e677d47a61c271e16d3b8f9f4fe3bd38775804756301e4dad11c66371cd4d7704b1b74cf02b40e853d07616c886704
+sig 8ef96fbfe4a7259674f8b3fa1c4df4cede8cf2bea537549500bf956d5c05029c582f19ccc04d6c50a424bcea7cf7e7f9b900df0d3e58198fe89555d7db5ed009
