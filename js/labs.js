@@ -139,7 +139,7 @@ function setupFilm() {
   if (LANG !== 'fr') video.poster = video.dataset.posterEn;
   box.querySelector('.film-play').addEventListener('click', () => {
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${video.dataset[LANG === 'fr' ? 'ytFr' : 'ytEn']}?autoplay=1&playsinline=1&rel=0`;
+    f.src = `https://www.youtube-nocookie.com/embed/${video.dataset[LANG === 'fr' ? 'ytFr' : 'ytEn']}?autoplay=1&playsinline=1&rel=0${LANG === 'fr' ? '&hl=fr&cc_lang_pref=fr&cc_load_policy=1' : ''}`;
     f.title = document.querySelector('#fv-film').closest('.fv-film').querySelector('h3').textContent;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     box.replaceChildren(f);
