@@ -29,9 +29,11 @@ export const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t +
  * Slide the camera frame sideways so the 3D subject sits opposite the text card
  * of the current panel. sides[i] = -1 when panel i has its card on the left.
  */
-export function frameOpposite(camera, p, sides, w, h, amount = 0.17) {
-  // Portrait: cards sit at the bottom of the screen, so lift the subject into the upper part.
-  if (w < h) { camera.setViewOffset(w, h, 0, 0.17 * h, w, h); return; }
+export function frameOpposite(camera, p, sides, w, h, amount = 0.17, arrival = 1) {
+  // Portrait: cards sit at the bottom of the screen, so lift the subject into the upper part; while the section is still
+  // coming up (arrival < 1: its top is (1 - arrival) * h down the screen), the subject rides in its visible part instead of
+  // staying hidden behind the previous section.
+  if (w < h) { camera.setViewOffset(w, h, 0, (0.67 * arrival - 0.5) * h, w, h); return; }
   const n = sides.length;
   const x = p * n - 0.5;
   const i = Math.max(0, Math.min(n - 1, Math.floor(x)));

@@ -275,7 +275,7 @@ main { position: relative; z-index: 2; }
 /* General: no 3D scrolls behind the two cards, so they sit side by side under the hero (js/main.js marks them .panel-flat). */
 :root[data-activity="general"] .act[data-act="hero"] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
 :root[data-activity="general"] .panel-hero { grid-column: 1 / -1; }
-.panel.panel-flat { min-height: 0; padding: clamp(80px, 12vh, 120px) 0 0; align-items: stretch; }
+.panel.panel-flat { min-height: 0; padding: clamp(80px, 12vh, 120px) 0 0; align-items: stretch; z-index: 1; } /* above the next section's top fade (.section::before) */
 .panel-flat.panel-right { justify-content: flex-end; padding-left: var(--pad); }
 .panel-flat.panel-left { justify-content: flex-start; padding-right: var(--pad); }
 .panel-flat .card { max-width: 520px; }
@@ -493,6 +493,7 @@ main { position: relative; z-index: 2; }
 .cx-more a { color: var(--accent-2); }
 @media (max-width: 700px) {
   .cx-stage { aspect-ratio: 1; }
+  .cx-steps button { letter-spacing: 0; hyphens: auto; }
   .cx-full .cx-steps .cx-t { display: none; }
   .cx-full .cx-steps .cx-n { margin: 0; }
 }

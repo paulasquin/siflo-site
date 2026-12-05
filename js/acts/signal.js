@@ -324,7 +324,7 @@ export class SignalAct {
     // Camera: gentle push-in, framed opposite the cards (left, right, left).
     this.camera.position.set(Math.sin(t * 0.2) * 0.08, 0.05 + Math.sin(t * 0.27) * 0.04, (portrait ? 6.2 : 5.4) - focusA * 0.2 - inB * 0.1);
     this.camera.lookAt(this.target.set(focusA * -0.3, 0, 0));
-    frameOpposite(this.camera, clamp01((p + 0.5) / 3), [-1, 1, -1], this.w_, this.h_, 0.16);
+    frameOpposite(this.camera, clamp01((p + 0.5) / 3), [-1, 1, -1], this.w_, this.h_, 0.16, this.arrival);
 
     const L = this.lab, lb = this.labels;
     lb.show(L.press, p > -0.3 && p < 0.35);
