@@ -493,6 +493,7 @@ main { position: relative; z-index: 2; }
 .cx-more a { color: var(--accent-2); }
 @media (max-width: 700px) {
   .cx-stage { aspect-ratio: 1; }
+  .cx-steps button { letter-spacing: 0; hyphens: auto; }
   .cx-full .cx-steps .cx-t { display: none; }
   .cx-full .cx-steps .cx-n { margin: 0; }
 }
