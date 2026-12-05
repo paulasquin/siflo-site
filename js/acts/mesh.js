@@ -226,7 +226,7 @@ export class MeshAct {
       c.t.z + Math.cos(c.yaw) * Math.cos(c.pitch) * c.dist,
     );
     this.camera.lookAt(c.t);
-    frameOpposite(this.camera, clamp01((p + 0.5) / 4), [1, -1, 1, -1], this.w_, this.h_, 0.1);
+    frameOpposite(this.camera, clamp01((p + 0.5) / 4), [1, -1, 1, -1], this.w_, this.h_, 0.1, this.arrival);
     this.terrain.material.uniforms.uFocus.value.copy(c.t);
 
     const N = this.nodes, A = this.arcs, P = this.P;

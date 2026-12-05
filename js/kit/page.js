@@ -70,12 +70,24 @@ export async function setupStage(makeActs, onProgress) {
 export function bindActs({ stage, acts }) {
   $$('section.act').forEach((sec) => {
     const name = sec.dataset.act;
+    const afterAct = () => {
+      let e = sec.previousElementSibling;
+      while (e && !e.offsetHeight) e = e.previousElementSibling;
+      return !!e?.matches('section.act');
+    };
     ScrollTrigger.create({
-      trigger: sec, start: 'top center', end: 'bottom center',
+      // Portrait after a section without 3D: take the stage as soon as the section shows, or its top half stays empty.
+      trigger: sec, end: 'bottom center',
+      start: () => (innerWidth < innerHeight && !afterAct() ? 'top bottom' : 'top center'),
       onToggle: (s) => {
         if (s.isActive) stage.setActive(name);
         else if (stage.active === acts[name]) stage.setActive(null);
       },
+    });
+    ScrollTrigger.create({
+      trigger: sec, start: 'top bottom', end: 'top top',
+      onUpdate: (s) => { if (acts[name]) acts[name].arrival = s.progress; },
+      onRefresh: (s) => { if (acts[name]) acts[name].arrival = s.progress; },
     });
     ScrollTrigger.create({
       trigger: sec, start: 'top top', end: 'bottom bottom',

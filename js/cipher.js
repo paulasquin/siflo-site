@@ -15,7 +15,7 @@ const L = (v) => (Array.isArray(v) ? v[LANG === 'fr' ? 0 : 1] : v);
 const N = ' ';
 
 const TEXT = {
-  msg: [`Corde coincée, attendez-moi`, 'Rope stuck, wait for me'],
+  msg: [`Le coin à champignons, c’est ici`, 'My secret mushroom spot is here'],
   ui: {
     pause: ['Mettre en pause', 'Pause'], play: ['Lire', 'Play'], step: ['Étape', 'Step'],
   },
@@ -26,8 +26,8 @@ const CHAPTERS = {
   msg: {
     name: ['Le message', 'The message'],
     h: ['Julie écrit au groupe', 'Julie writes to the group'],
-    p: [`Au fond du canyon, sans réseau, Julie écrit «${N}Corde coincée, attendez-moi${N}». C'est son téléphone qui va le protéger, sans passer par un serveur.`,
-      'At the bottom of the canyon, with no network, Julie writes “Rope stuck, wait for me”. Her phone protects it by itself, with no server involved.'],
+    p: [`Dans les bois, sans réseau, Julie écrit «${N}Le coin à champignons, c’est ici${N}». C’est son téléphone qui le protège, sans passer par un serveur.`,
+      'In the woods, with no signal, Julie writes “My secret mushroom spot is here”. Her phone protects it by itself, with no server involved.'],
   },
   sig: {
     name: ['Signature', 'Signature'],
