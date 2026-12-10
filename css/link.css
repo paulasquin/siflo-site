@@ -147,10 +147,12 @@ button.store { font: inherit; color: inherit; cursor: pointer; text-align: left;
 .organizers .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 1em; }
 .organizers .actions .open { margin-top: 0; }
 .organizers .actions .store img { width: 32px; height: 32px; border-radius: 8px; }
+.organizers .hero { display: block; width: 100%; height: auto; margin: 1.4em 0 .4em; border-radius: 14px; border: 1px solid var(--line); }
 @media print {
   .organizers { font-size: 12.5px; background: #fff; color: #000; }
   .organizers main { max-width: none; padding: 0 8mm; }
-  .organizers .lang-switch, .organizers .actions .store { display: none; }
+  .organizers .lang-switch, .organizers .actions .store, .organizers .note { display: none; }
+  .organizers .hero { max-height: 46mm; width: auto; margin: .8em 0 .2em; }
   .organizers .eyebrow { margin-top: 1.2em; }
   .organizers h2 { margin: 1.1em 0 .2em; }
   .organizers .points li { margin: .3em 0; }
