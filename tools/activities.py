@@ -114,7 +114,7 @@ def sitemap(d: dict) -> None:
                f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{fr}"/>')
         for path in (fr, en_):
             rows.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{lastmod.get(SITE + path, today) if path in ('/labs/', '/en/labs/', '/sources/', '/en/sources/', '/charte/', '/en/charte/') else today}</lastmod>\n    {alt}</url>")
-    for path in ("/get/", "/presse/", "/suivre/", "/expeditions/", "/privacy/"):
+    for path in ("/get/", "/presse/", "/suivre/", "/expeditions/", "/organisateurs/", "/privacy/"):
         rows.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{lastmod.get(SITE + path, today)}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                                       + "\n".join(rows) + "\n</urlset>\n")
