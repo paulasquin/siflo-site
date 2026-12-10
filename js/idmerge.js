@@ -1,7 +1,8 @@
 // The identity chips (.hero-ids) merge into the nav logo as soon as the page starts scrolling: they break
 // into points that fly into the logo, the points leaving from where the chips stood on screen. Scrolling back up sends the
 // points back to re-form the chips. Once merged, the logo is a button that opens the same chips as a
-// column under it, re-formed from points out of the logo; Escape or a click outside sends them back.
+// column under it, re-formed from points out of the logo; Escape or a click outside sends them back, and
+// a second click on the logo takes the page back to the top.
 // One fixed canvas over the page, idle between transitions. Reduced motion: a plain fade, no points.
 import { t } from './kit/i18n.js';
 
@@ -150,9 +151,11 @@ export function setupIdMerge() {
 
   document.addEventListener('click', (e) => {
     if (merged && e.target.closest('.topnav .brand')) {
+      // Menu already open: the logo's own #top link takes the page back to the top.
+      if (isOpen()) { close(true); return; }
       e.preventDefault();
       e.stopPropagation();
-      isOpen() ? close() : open();
+      open();
     } else if (isOpen() && !e.target.closest('#id-menu')) close();
   }, true);
   brand.addEventListener('keydown', (e) => {
