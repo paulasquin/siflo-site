@@ -130,6 +130,7 @@ b, strong { font-weight: 600; }
   transition: opacity .9s ease, visibility .9s;
 }
 .loader.done { opacity: 0; visibility: hidden; }
+.loader.done.fast { transition-duration: .25s; }
 .loader-inner { display: grid; justify-items: center; gap: 22px; }
 .loader-mark { width: 96px; height: 96px; }
 .loader-mark .lm-body { fill: var(--ink); }
