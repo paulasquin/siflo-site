@@ -193,6 +193,12 @@ b, strong { font-weight: 600; }
 .id-particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 56; pointer-events: none; }
 .hero-ids.id-menu { position: fixed; z-index: 55; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 8px; margin: 0; padding: 12px; border-radius: 20px; border: 1px solid var(--line); background: rgba(var(--bg-rgb), .94); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8); opacity: 0; transition: opacity .25s; }
 .hero-ids.id-menu.shown { opacity: 1; }
+/* In the menu, Sports is a heading over its sports, always shown; the line before the reporters page lies flat. */
+#id-menu .ids-sports, #id-menu .ids-kids { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; padding: 0; border: 0; }
+#id-menu .ids-kids { padding-left: 16px; }
+#id-menu .ids-head { display: inline-flex; align-items: center; gap: 7px; padding: 6px 4px 0; color: var(--ink-2); font: 600 11.5px var(--f-text); letter-spacing: .08em; text-transform: uppercase; }
+#id-menu .ids-head .act-ico { width: 16px; height: 16px; color: #86efac; }
+#id-menu .ids-sep { align-self: stretch; width: auto; height: 1px; margin: 2px 0; }
 .nav-links { display: flex; gap: 26px; }
 .nav-links a { text-decoration: none; font-size: 13.5px; color: var(--ink-2); position: relative; transition: color .25s; text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 14px rgba(var(--bg-rgb), .9); }
 .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--accent-2); transform: scaleX(0); transition: transform .3s; }
@@ -662,6 +668,18 @@ main { position: relative; z-index: 2; }
 .hero-ids [data-activity="cave"] { --c: #fbc84f; --c-rgb: 245, 179, 36; }
 .hero-ids [data-activity="gathering"] { --c: #e879f9; --c-rgb: 217, 70, 239; }
 .hero-ids [data-page="reporters"] { --c: #cbd5e1; --c-rgb: 203, 213, 225; text-decoration: none; }
+/* Sports: a parent chip that opens its three sports after it, in one frame (js/activity.js); open from the start on a sport's page. */
+.ids-sports { display: contents; }
+.ids-kids { display: none; }
+.hero-ids .ids-parent { --c: #86efac; --c-rgb: 134, 239, 172; }
+.ids-caret { width: 16px; height: 16px; margin: 0 -6px 0 -3px; fill: currentColor; transition: transform .25s; }
+:root:is([data-activity="canyon"], [data-activity="mountain"], [data-activity="cave"]) .hero-ids .ids-parent { border-color: var(--chip-on, var(--accent)); }
+:is(.ids-sports.open, :root:is([data-activity="canyon"], [data-activity="mountain"], [data-activity="cave"]) .ids-sports:not(.shut)) { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: -4px 0; padding: 3px; border: 1px dashed var(--line-2); border-radius: 22px; }
+:is(.ids-sports.open, :root:is([data-activity="canyon"], [data-activity="mountain"], [data-activity="cave"]) .ids-sports:not(.shut)) .ids-kids { display: contents; }
+:is(.ids-sports.open, :root:is([data-activity="canyon"], [data-activity="mountain"], [data-activity="cave"]) .ids-sports:not(.shut)) .ids-caret { transform: rotate(180deg); }
+#top .ids-kids button { padding: 5px 12px 5px 9px; font-size: 13px; }
+/* Pages that are not identities (reporters) after a thin line. */
+.ids-sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--line-2); }
 
 /* The presentation film (js/main.js): a 9:16 card at the right of the hero, under the buttons on smaller screens. */
 .hero-film { --hf-w: min(22vw, calc((100svh - 240px) * 9 / 16), 380px); position: absolute; z-index: 2; right: var(--pad); top: 40px; bottom: 0; margin: auto 0; width: var(--hf-w); height: calc(var(--hf-w) * 16 / 9); border-radius: 22px; overflow: hidden; background: #000; border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .85), 0 0 0 6px rgba(var(--accent-rgb), .08); }
@@ -681,6 +699,7 @@ main { position: relative; z-index: 2; }
   .hero-ids { gap: 6px; margin-bottom: 20px; }
   .hero-ids :is(button, a) { padding: 5px 11px 5px 8px; font-size: 12.5px; }
   .hero-ids .act-ico { width: 16px; height: 16px; }
+  #top .ids-kids button { padding: 4px 10px 4px 7px; font-size: 12px; }
 }
 @media (max-width: 860px) {
   .nav-links { position: fixed; inset: 0 0 auto 0; top: 0; padding: 80px var(--pad) 30px; flex-direction: column; gap: 18px; background: rgba(var(--bg-rgb), .97); transform: translateY(-100%); transition: transform .45s cubic-bezier(.2, .8, .2, 1); z-index: -1; }
