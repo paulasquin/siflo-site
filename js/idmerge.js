@@ -18,7 +18,7 @@ function sample(box) {
   cv.width = Math.ceil(r0.width * dpr) + 2; cv.height = Math.ceil(r0.height * dpr) + 2;
   const c = cv.getContext('2d');
   c.scale(dpr, dpr);
-  for (const b of box.querySelectorAll('button')) {
+  for (const b of box.querySelectorAll('button, a')) {
     const r = b.getBoundingClientRect(), cs = getComputedStyle(b), x = r.left - r0.left, y = r.top - r0.top;
     c.beginPath(); c.roundRect(x + 0.5, y + 0.5, r.width - 1, r.height - 1, r.height / 2);
     c.fillStyle = cs.backgroundColor; c.fill();
@@ -132,7 +132,7 @@ export function setupIdMerge() {
     place();
     menu.hidden = false;
     brand.setAttribute('aria-expanded', 'true');
-    const focus = () => (menu.querySelector('[aria-current]') || menu.querySelector('button')).focus({ preventScroll: true });
+    const focus = () => (menu.querySelector('[aria-current]') || menu.querySelector('button, a')).focus({ preventScroll: true });
     if (reduced) { menu.classList.add('shown'); focus(); return; }
     const pts = sample(menu);
     fly(menu, pts, false, () => { menu.classList.add('shown'); });
@@ -170,7 +170,7 @@ export function setupIdMerge() {
   menu.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
-    const bs = [...menu.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+    const bs = [...menu.querySelectorAll('button, a')], i = bs.indexOf(document.activeElement);
     bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus();
   });
 
