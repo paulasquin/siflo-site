@@ -73,7 +73,7 @@ export const STRINGS = {
     'meta.og.description': 'Messages, photos, voice notes, signals and SOS for your group on an outing, with or without a network. Free, encrypted, no account.',
     loader: 'Checking the knots…',
     'nav.aria': 'Main navigation',
-    'act.general.n': 'Everywhere', 'act.canyon.n': 'Canyon', 'act.mountain.n': 'Mountain', 'act.cave.n': 'Caving', 'act.gathering.n': 'Gatherings', 'act.reporters.n': 'Journalists',
+    'act.general.n': 'Everywhere', 'act.canyon.n': 'Canyon', 'act.mountain.n': 'Mountain', 'act.cave.n': 'Caving', 'act.gathering.n': 'Events', 'act.reporters.n': 'Journalists',
     'act.list': 'Pages by activity',
     'nav.chat': 'Messaging', 'nav.map': 'Map', 'nav.signals': 'Signals', 'nav.mesh': 'No network', 'nav.privacy': 'Privacy', 'nav.help': 'Help', 'nav.labs': 'Lab',
     'hero.t1': 'Stay in touch',

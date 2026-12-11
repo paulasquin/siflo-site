@@ -38,7 +38,7 @@
 /* Activity identities (js/activity.js): canyon's dusk orange is the base above. General (the home
    page, « Partout »): a grey-gold dusk sky like the film's poster, peach-orange accents, no 3D in the
    hero. Mountain (ski touring, mountaineering, climbing, ice): glacier blue at blue hour. Caving: limestone darkness and the
-   gold of a headlamp. Gatherings (festivals, events, volunteers): stage-light fuchsia at night. */
+   gold of a headlamp. Events (festivals, volunteers): stage-light fuchsia at night. */
 :root[data-activity="general"] {
   --bg: #11151d; --bg-rgb: 17, 21, 29;
   --bg-2: #171c26; --bg-2-rgb: 23, 28, 38;
