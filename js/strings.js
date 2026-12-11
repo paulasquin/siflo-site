@@ -80,7 +80,7 @@ export const STRINGS = {
     'hero.t2': 'wherever you go,',
     'hero.t3': 'even offline.',
     'hero.sub': 'Messages, photos, signals and SOS for the group. Over the internet if someone has signal, phone to phone otherwise. Free, encrypted, no account.',
-    'hero.k1': 'price', 'hero.v1': 'Free', 'hero.k2': 'ads', 'hero.v2': 'None', 'hero.k3': 'mobile network', 'hero.v3': 'Optional', 'hero.rk': 'range · collaborative network', 'hero.rv': '100&nbsp;m to several&nbsp;km', 'hero.rm1': '100 to 300&nbsp;m between two members', 'hero.rm2': 'each one relays', 'hero.rm3': 'LoRa radio up to 7&nbsp;km', 'hero.rm4': 'internet as soon as someone has signal',
+    'hero.k1': 'price', 'hero.v1': 'Free', 'hero.k2': 'ads', 'hero.v2': 'None', 'hero.k3': 'mobile network', 'hero.v3': 'Optional', 'hero.k4': 'encryption', 'hero.v4': 'Post-quantum', 'hero.rk': 'range · collaborative network', 'hero.rv': '100&nbsp;m to several&nbsp;km', 'hero.rm1': '100 to 300&nbsp;m between two members', 'hero.rm2': 'each one relays', 'hero.rm3': 'LoRa radio up to 7&nbsp;km', 'hero.rm4': 'internet as soon as someone has signal',
     'hero.cta1': 'Get it on Google Play', 'hero.cta1i': 'Download on the App Store', 'hero.cta1d': 'Get Siflo', 'hero.cta2': 'See how it works',
     'hero.scroll': 'Scroll',
     'hero.film': 'Siflo in 37&nbsp;s', 'hero.film.aria': 'Play the presentation film',
@@ -219,7 +219,7 @@ export const STRINGS = {
     'fq.6q': 'How much does Siflo cost?', 'fq.6a': 'Nothing, and it will stay that way. If it helps you out, you can leave a tip from its settings, on Android for now.',
     'fq.7q': 'Who develops Siflo?', 'fq.7a': 'Siflo is developed by Guardia SAS, a French company, under its <a href="https://aidiligence.eu">AI Diligence</a> brand.',
     'sp.1': 'A question, a problem, an idea?', 'sp.2': 'Write to us: we answer every message, as soon as we have signal.',
-    'foot.aria': 'Links', 'foot.labs': 'Labs', 'foot.films': 'Our films', 'foot.follow': 'Follow us', 'foot.privacy': 'Privacy', 'foot.contact': 'Contact', 'foot.tag': 'Be the relay.',
+    'foot.aria': 'Links', 'foot.labs': 'Labs', 'foot.films': 'Our films', 'foot.follow': 'Follow us', 'foot.privacy': 'Privacy', 'foot.tag': 'Be the relay.',
     'lb.aria': 'Enlarged screenshot', 'lb.close': 'Close', 'lb.prev': 'Previous screenshot', 'lb.next': 'Next screenshot',
   },
 };

@@ -2,7 +2,7 @@
 // encryption), the stage and its acts (the activity's hero, none for the general identity; signal,
 // mesh), then the reveal.
 import { registerStrings, applyStatic, LANG, t } from './kit/i18n.js';
-import { STRINGS } from './strings.js?v=sports';
+import { STRINGS } from './strings.js?v=pq';
 import { activity, applyActivity, setupActivitySwitch } from './activity.js';
 import { setupIdMerge } from './idmerge.js?v=sports';
 import {

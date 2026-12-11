@@ -51,7 +51,7 @@
   <link rel="apple-touch-icon" href="../../assets/icon.png">
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/unbounded-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/inter-latin.woff2" crossorigin>
-  <link href="../../css/style.css?v=sports" rel="stylesheet">
+  <link href="../../css/style.css?v=kpi" rel="stylesheet">
   <script type="importmap">
   {
     "imports": {
@@ -142,13 +142,13 @@
           <dl class="hero-kpis">
             <div><dt data-i18n="hero.k1">price</dt><dd data-i18n="hero.v1">Free</dd></div>
             <div><dt data-i18n="hero.k2">ads</dt><dd data-i18n="hero.v2">None</dd></div>
-            <div><dt data-i18n="hero.k3">mobile network</dt><dd data-i18n="hero.v3">Optional</dd></div>
+            <div><dt data-i18n="hero.k4">encryption</dt><dd data-i18n="hero.v4">Post-quantum</dd></div>
           </dl>
-          <!-- Range: one block. Each member relays to the next, 100 to 300 m apart, so the group builds its own network (js/main.js draws it). -->
+          <!-- Range: one block, beside the mobile network it does without. Each member relays to the next, 100 to 300 m apart, so the group builds its own network (js/main.js draws it). -->
           <div class="hero-range">
             <div class="hr-head">
-              <p class="hr-k" data-i18n="hero.rk">range · collaborative network</p>
-              <p class="hr-v" data-i18n="hero.rv">100&nbsp;m to several&nbsp;km</p>
+              <div><p class="hr-k" data-i18n="hero.rk">range · collaborative network</p><p class="hr-v" data-i18n="hero.rv">100&nbsp;m to several&nbsp;km</p></div>
+              <div class="hr-mobile"><p class="hr-k" data-i18n="hero.k3">mobile network</p><p class="hr-v" data-i18n="hero.v3">Optional</p></div>
             </div>
             <svg class="hr-net" viewBox="0 0 320 70" aria-hidden="true"></svg>
             <ul class="hr-modes">
@@ -590,7 +590,7 @@
         </div>
         <div class="support reveal">
           <p><span data-i18n="sp.1">A question, a problem, an idea?</span><b data-i18n="sp.2">Write to us: we answer every message, as soon as we have signal.</b></p>
-          <a class="btn btn-primary" href="mailto:contact@siflo.app">contact@siflo.app</a>
+          <span class="mail">contact@siflo.app</span>
         </div>
       </div>
     </section>
@@ -608,7 +608,7 @@
         <a href="../../follow/" data-i18n="foot.follow">Follow us</a>
         <a href="https://web.siflo.app">Siflo Web</a>
         <a href="../../privacy/" data-i18n="foot.privacy">Privacy</a>
-        <a href="mailto:contact@siflo.app" data-i18n="foot.contact">Contact</a>
+        <span class="mail">contact@siflo.app</span>
         <a href="https://aidiligence.eu">AI Diligence</a>
       </nav>
       <p>Guardia SAS · SIREN 910 991 140</p>
@@ -626,6 +626,6 @@
   <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
   <script src="../../assets/vendor/SplitText.min.js"></script>
   <script src="../../assets/vendor/lenis.min.js"></script>
-  <script type="module" src="../../js/main.js?v=sports"></script>
+  <script type="module" src="../../js/main.js?v=pq"></script>
 </body>
 </html>

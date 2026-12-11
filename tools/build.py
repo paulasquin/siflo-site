@@ -34,6 +34,7 @@ nav a { font-weight: 400; font-size: 1em; color: var(--muted); }
 h1 { font-size: 1.7em; line-height: 1.25; margin: 1.2em 0 .4em; }
 h2 { font-size: 1.2em; margin-top: 2em; }
 a { color: var(--accent); }
+.mail { user-select: all; -webkit-user-select: all; white-space: nowrap; }
 .lead { font-size: 1.15em; color: var(--muted); }
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85em; }
 """
@@ -60,7 +61,7 @@ def page(title: str, body: str, depth: int) -> str:
   <nav><a href="{up}privacy/">Privacy</a><a lang="fr" href="{up}privacy/#francais">Confidentialité</a></nav>
 </header>
 {body}
-<footer>{html.escape(PUBLISHER)} — <a href="mailto:{CONTACT}">{CONTACT}</a></footer>
+<footer>{html.escape(PUBLISHER)} — <span class="mail">{CONTACT}</span></footer>
 </main>
 </body>
 </html>
@@ -84,7 +85,7 @@ def from_markdown(name: str) -> tuple[str, str]:
     en, fr = body.split('<h2 id="francais">', 1)
     fr = re.sub(r" ([:;!?»])", "\u202f\\1", '<h2 id="francais">' + fr).replace("« ", "«\u202f")
     body = f'{en}<section lang="fr">\n{fr}\n</section>'
-    body = re.sub(r"(?<![:>])" + re.escape(CONTACT), f'<a href="mailto:{CONTACT}">{CONTACT}</a>', body)
+    body = re.sub(r"(?<![:>])" + re.escape(CONTACT), f'<span class="mail">{CONTACT}</span>', body)
     return title, body
 
 

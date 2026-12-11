@@ -73,7 +73,7 @@
   <link rel="apple-touch-icon" href="../assets/icon.png">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/unbounded-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-latin.woff2" crossorigin>
-  <link href="../css/style.css?v=sports" rel="stylesheet">
+  <link href="../css/style.css?v=kpi" rel="stylesheet">
   <script type="importmap">
   {
     "imports": {
@@ -163,14 +163,14 @@
           <p class="hero-sub" data-i18n="hero.sub">Messages, photos, signaux et SOS pour le groupe. Par internet si quelqu’un capte, de téléphone en téléphone sinon. Gratuite, chiffrée, sans compte.</p>
           <dl class="hero-kpis">
             <div><dt data-i18n="hero.k1">prix</dt><dd data-i18n="hero.v1">Gratuit</dd></div>
-            <div><dt data-i18n="hero.k2">annonces</dt><dd data-i18n="hero.v2">Aucune</dd></div>
-            <div><dt data-i18n="hero.k3">réseau mobile</dt><dd data-i18n="hero.v3">Facultatif</dd></div>
+            <div><dt data-i18n="hero.k2">publicité</dt><dd data-i18n="hero.v2">Aucune</dd></div>
+            <div><dt data-i18n="hero.k4">chiffrement</dt><dd data-i18n="hero.v4">Post-quantique</dd></div>
           </dl>
-          <!-- Range: one block. Each member relays to the next, 100 to 300 m apart, so the group builds its own network (js/main.js draws it). -->
+          <!-- Range: one block, beside the mobile network it does without. Each member relays to the next, 100 to 300 m apart, so the group builds its own network (js/main.js draws it). -->
           <div class="hero-range">
             <div class="hr-head">
-              <p class="hr-k" data-i18n="hero.rk">portée · réseau collaboratif</p>
-              <p class="hr-v" data-i18n="hero.rv">100&nbsp;m à plusieurs&nbsp;km</p>
+              <div><p class="hr-k" data-i18n="hero.rk">portée · réseau collaboratif</p><p class="hr-v" data-i18n="hero.rv">100&nbsp;m à plusieurs&nbsp;km</p></div>
+              <div class="hr-mobile"><p class="hr-k" data-i18n="hero.k3">réseau mobile</p><p class="hr-v" data-i18n="hero.v3">Facultatif</p></div>
             </div>
             <svg class="hr-net" viewBox="0 0 320 70" aria-hidden="true"></svg>
             <ul class="hr-modes">
@@ -504,7 +504,7 @@
           <p class="kicker" data-i18n="pv.k">Vie privée</p>
           <h2 class="h-xl" data-i18n="pv.h">Vos conversations<br><em>restent entre vous.</em></h2>
           <ul class="privacy-list">
-            <li data-i18n="pv.1"><b>Aucun compte, aucun numéro</b>, aucune annonce. Rien que nous puissions lire.</li>
+            <li data-i18n="pv.1"><b>Aucun compte, aucun numéro</b>, aucune publicité. Rien que nous puissions lire.</li>
             <li data-i18n="pv.2"><b>Chiffrée de bout en bout</b>&#8239;: nos serveurs relais transportent vos messages sans pouvoir les lire.</li>
             <li data-i18n="pv.3"><b>Votre position reste à vous</b>, sauf si vous décidez de la partager.</li>
           </ul>
@@ -555,7 +555,7 @@
         <div class="section-head reveal">
           <p class="kicker" data-i18n="dl.k">Gratuite pour toujours</p>
           <h2 class="h-xl" data-i18n="dl.h">Zéro gramme de plus dans le sac.<br><em>Pas besoin de scier la brosse à dents.</em></h2>
-          <p class="lead" data-i18n="dl.lead">Sur Google Play et l’App Store&#8239;: gratuite, sans compte, sans annonces.</p>
+          <p class="lead" data-i18n="dl.lead">Sur Google Play et l’App Store&#8239;: gratuite, sans compte, sans publicité.</p>
         </div>
         <p class="dl-tag reveal" data-i18n="dl.tag">Prenez le relais.</p>
         <div class="dl-buttons reveal">
@@ -612,7 +612,7 @@
         </div>
         <div class="support reveal">
           <p><span data-i18n="sp.1">Une question, un problème, une idée&#8239;?</span><b data-i18n="sp.2">Écrivez-nous&#8239;: nous répondons à chaque message, dès que nous captons.</b></p>
-          <a class="btn btn-primary" href="mailto:contact@siflo.app">contact@siflo.app</a>
+          <span class="mail">contact@siflo.app</span>
         </div>
       </div>
     </section>
@@ -630,7 +630,7 @@
         <a href="../suivre/" data-i18n="foot.follow">Nous suivre</a>
         <a href="https://web.siflo.app">Siflo Web</a>
         <a href="../privacy/#francais" data-i18n="foot.privacy">Confidentialité</a>
-        <a href="mailto:contact@siflo.app" data-i18n="foot.contact">Contact</a>
+        <span class="mail">contact@siflo.app</span>
         <a href="https://aidiligence.eu">AI Diligence</a>
       </nav>
       <p>Guardia SAS · SIREN 910 991 140</p>
@@ -648,6 +648,6 @@
   <script src="../assets/vendor/ScrollTrigger.min.js"></script>
   <script src="../assets/vendor/SplitText.min.js"></script>
   <script src="../assets/vendor/lenis.min.js"></script>
-  <script type="module" src="../js/main.js?v=sports"></script>
+  <script type="module" src="../js/main.js?v=pq"></script>
 </body>
 </html>

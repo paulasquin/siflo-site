@@ -298,6 +298,8 @@ main { position: relative; z-index: 2; }
 .hero-range { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin: -14px 0 20px; padding-left: 14px; border-left: 1px solid var(--line-2); text-shadow: 0 1px 2px rgba(0, 0, 0, .8), 0 0 18px rgba(var(--bg-rgb), .9); }
 .hr-k { margin: 0; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .hr-v { margin: 4px 0 0; font-family: var(--f-display); font-size: clamp(22px, 2.2vw, 30px); white-space: nowrap; }
+.hr-head { display: flex; flex-wrap: wrap; gap: 10px 40px; }
+.hr-mobile { padding-left: 14px; border-left: 1px solid var(--line-2); }
 .hr-net { width: min(100%, 270px); height: auto; overflow: visible; margin: 2px 0 0; }
 .hr-net .lk { stroke: var(--ink-3); stroke-width: 1.2; }
 .hr-net .lk.on { stroke: var(--accent); }
@@ -570,6 +572,9 @@ main { position: relative; z-index: 2; }
 .support { margin-top: clamp(50px, 8vh, 80px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 26px 30px; border-radius: 22px; border: 1px solid var(--line-2); background: linear-gradient(120deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .02)); }
 .support p { margin: 0; color: var(--ink); font-size: 17px; }
 .support p span { display: block; color: var(--ink-3); font-size: 14px; }
+/* The contact address in plain text, selected whole on a click, to paste into any mail app (no mailto, Paul 2026-12-11). */
+.mail { user-select: all; -webkit-user-select: all; white-space: nowrap; }
+.support .mail { color: var(--accent); font: 600 20px var(--f-display); }
 
 /* footer */
 .footer { position: relative; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); padding: 34px 0 44px; }
