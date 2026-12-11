@@ -1,7 +1,7 @@
 // The identity chips (.hero-ids) merge into the nav logo as soon as the page starts scrolling: they break
 // into points that fly into the logo, the points leaving from where the chips stood on screen. Scrolling back up sends the
 // points back to re-form the chips. Once merged, the logo is a button that opens the same chips as a
-// column under it, re-formed from points out of the logo; Escape or a click outside sends them back, and
+// column under it (Sports as a heading over its sports), re-formed from points out of the logo; Escape or a click outside sends them back, and
 // a second click on the logo takes the page back to the top.
 // One fixed canvas over the page, idle between transitions. Reduced motion: a plain fade, no points.
 import { t } from './kit/i18n.js';
@@ -18,17 +18,22 @@ function sample(box) {
   cv.width = Math.ceil(r0.width * dpr) + 2; cv.height = Math.ceil(r0.height * dpr) + 2;
   const c = cv.getContext('2d');
   c.scale(dpr, dpr);
-  for (const b of box.querySelectorAll('button, a')) {
+  // Only what is shown: Sports' chips when it is open, its heading and the line in the menu.
+  for (const b of box.querySelectorAll('button, a, .ids-head, .ids-sep')) {
+    if (!b.getClientRects().length) continue;
     const r = b.getBoundingClientRect(), cs = getComputedStyle(b), x = r.left - r0.left, y = r.top - r0.top;
-    c.beginPath(); c.roundRect(x + 0.5, y + 0.5, r.width - 1, r.height - 1, r.height / 2);
+    c.beginPath(); c.roundRect(x + 0.5, y + 0.5, Math.max(1, r.width - 1), Math.max(1, r.height - 1), Math.min(r.width, r.height) / 2);
     c.fillStyle = cs.backgroundColor; c.fill();
-    c.strokeStyle = cs.borderTopColor; c.lineWidth = 1; c.stroke();
-    const ico = b.querySelector('.act-ico'), ir = ico.getBoundingClientRect();
+    if (parseFloat(cs.borderTopWidth)) { c.strokeStyle = cs.borderTopColor; c.lineWidth = 1; c.stroke(); }
+    const ico = b.querySelector('.act-ico'), span = b.querySelector('span');
+    if (!ico || !span) continue;
+    const ir = ico.getBoundingClientRect();
     c.fillStyle = getComputedStyle(ico).color;
     c.beginPath(); c.arc(ir.left - r0.left + ir.width / 2, ir.top - r0.top + ir.height / 2, ir.width * 0.42, 0, 7); c.fill();
-    const span = b.querySelector('span'), sr = span.getBoundingClientRect();
-    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.textBaseline = 'middle'; c.fillStyle = cs.color;
-    c.fillText(span.textContent, sr.left - r0.left, sr.top - r0.top + sr.height / 2);
+    const sr = span.getBoundingClientRect();
+    c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.letterSpacing = cs.letterSpacing; c.textBaseline = 'middle'; c.fillStyle = cs.color;
+    c.fillText(cs.textTransform === 'uppercase' ? span.textContent.toUpperCase() : span.textContent, sr.left - r0.left, sr.top - r0.top + sr.height / 2);
+    c.letterSpacing = '0px';
   }
   const d = c.getImageData(0, 0, cv.width, cv.height).data, pts = [], s = Math.round(STEP * dpr);
   for (let y = 0; y < cv.height; y += s) for (let x = 0; x < cv.width; x += s) {
@@ -47,6 +52,16 @@ export function setupIdMerge() {
   menu.className = 'hero-ids id-menu';
   menu.id = 'id-menu';
   menu.removeAttribute('data-i18n-aria');
+  menu.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+  menu.querySelector('.ids-sep')?.removeAttribute('style');
+  // Sports becomes a heading over its sports, which the menu always shows.
+  const parent = menu.querySelector('.ids-parent');
+  if (parent) {
+    const head = document.createElement('span');
+    head.className = 'ids-head';
+    head.append(parent.querySelector('.act-ico'), parent.querySelector('span'));
+    parent.replaceWith(head);
+  }
   menu.hidden = true;
   document.body.appendChild(menu);
   menu.addEventListener('click', (e) => {
