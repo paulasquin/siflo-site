@@ -298,6 +298,8 @@ main { position: relative; z-index: 2; }
 .hero-range { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin: -14px 0 20px; padding-left: 14px; border-left: 1px solid var(--line-2); text-shadow: 0 1px 2px rgba(0, 0, 0, .8), 0 0 18px rgba(var(--bg-rgb), .9); }
 .hr-k { margin: 0; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .hr-v { margin: 4px 0 0; font-family: var(--f-display); font-size: clamp(22px, 2.2vw, 30px); white-space: nowrap; }
+.hr-head { display: flex; flex-wrap: wrap; gap: 10px 40px; }
+.hr-mobile { padding-left: 14px; border-left: 1px solid var(--line-2); }
 .hr-net { width: min(100%, 270px); height: auto; overflow: visible; margin: 2px 0 0; }
 .hr-net .lk { stroke: var(--ink-3); stroke-width: 1.2; }
 .hr-net .lk.on { stroke: var(--accent); }
