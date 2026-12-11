@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siflo pour les journalistes</title>
+<meta name="description" content="Votre équipe en contact, même quand le réseau tombe : Siflo fait passer messages, photos et vocaux de téléphone en téléphone. Chiffrée de bout en bout, post-quantique, sans compte ni numéro.">
+<meta property="og:title" content="Siflo pour les journalistes">
+<meta property="og:description" content="Votre équipe en contact, même quand le réseau tombe : Siflo fait passer messages, photos et vocaux de téléphone en téléphone. Chiffrée de bout en bout, post-quantique, sans compte ni numéro.">
+<meta property="og:image" content="https://siflo.app/assets/og.jpg">
+<meta property="og:url" content="https://siflo.app/reporters/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://siflo.app/reporters/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../css/link.css">
+</head>
+<body class="organizers reporters">
+<main>
+<header>
+  <img src="../assets/icon.png" alt="">
+  <a href="../">Siflo</a>
+  <nav class="lang-switch" aria-label="Langue · Language"><button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" lang="en">EN</button></nav>
+</header>
+
+<section lang="fr" data-title="Siflo pour les journalistes">
+<p class="eyebrow">Pour les journalistes</p>
+<h1>Votre équipe en contact, même quand le réseau tombe.</h1>
+<p class="lead">Dans une foule qui sature l’antenne, un sous-sol ou une zone coupée, Siflo fait passer messages, photos et vocaux de téléphone en téléphone. Gratuite, chiffrée de bout en bout, sans compte ni numéro, sur Android et iPhone.</p>
+
+<h2>Ce que Siflo apporte à une équipe sur le terrain</h2>
+<ul class="points">
+  <li><b>Sans réseau.</b> Bluetooth et Wi-Fi de proximité, de téléphone en téléphone, jusqu’à 12&nbsp;sauts&nbsp;; 100 à 300&nbsp;m entre deux téléphones en plein air (estimation), 80&nbsp;m mesurés sous terre.</li>
+  <li><b>Un seul téléphone qui capte suffit.</b> Il fait passer les messages Siflo de toute l’équipe par internet, jusqu’à la rédaction. Utile à un collègue sans forfait local, avec une carte SIM étrangère ou un téléphone qui capte mal. Il ne partage pas internet avec les autres applications.</li>
+  <li><b>Photos, vocaux, talkie.</b> Et où est chaque collègue, sur une carte hors ligne, s’il choisit de partager sa position.</li>
+  <li><b>Ni compte ni numéro.</b> Rien à créer, aucun numéro à donner. On rejoint un groupe en scannant un code, même sans réseau.</li>
+  <li><b>Sur de longues distances.</b> Les radios LoRa compatibles Meshtastic portent les messages courts jusqu’à 7&nbsp;km en terrain dégagé (estimation).</li>
+</ul>
+
+<h2>Un chiffrement à l’état de l’art</h2>
+<ul class="points">
+  <li><b>De bout en bout.</b> En privé sur le principe de Signal, une clé neuve à chaque message&nbsp;; en groupe, une clé qui change chaque jour et à chaque départ d’un membre.</li>
+  <li><b>Post-quantique depuis la version 0.41.</b> Siflo combine le X25519 classique avec ML-KEM-768, le standard du NIST (FIPS&nbsp;203), comme Signal et iMessage d’Apple, pour les conversations privées entre téléphones qui ont la clé l’un de l’autre, pour les nouvelles clés d’un groupe et pour les réponses aux demandes pour rejoindre un groupe ou écrire par un lien. Les conversations privées renouvellent aussi leurs clés post-quantiques au fil des messages. Les messages d’un groupe dont le code a été scanné en personne n’ont jamais dépendu de la cryptographie à clé publique&nbsp;: un enregistrement reste hors de portée.</li>
+  <li><b>Vérifié par des preuves formelles.</b> Modèles ProVerif, Tamarin et TLA+. Le résumé de sécurité (PDF) et le code sont disponibles sur demande.</li>
+  <li><b>Des relais qui ne lisent rien.</b> Ils gardent les messages chiffrés 48&nbsp;h au plus.</li>
+  <li><b>Verrouillée par votre empreinte.</b> Une option demande l’empreinte, le visage ou le code du téléphone pour ouvrir Siflo&nbsp;; les notifications cachent alors les messages. Le SOS et les signaux restent accessibles, verrouillé.</li>
+  <li><b>Aucune identité demandée.</b> Ni compte, ni numéro, ni e-mail. Les relais ne gardent aucune adresse IP.</li>
+</ul>
+<details>
+  <summary>Ce qui reste classique</summary>
+  <p>Une demande pour rejoindre un groupe ou écrire à quelqu’un par un lien (qui demande, et ce qu’il écrit en premier)&nbsp;; qui parle à qui et quand&nbsp;; les réponses à un SOS&nbsp;; le chiffrement des liens Bluetooth entre téléphones (leur contenu reste chiffré de bout en bout)&nbsp;; le canal LoRa de secours d’une conversation privée&nbsp;; une conversation avec quelqu’un dont le téléphone n’a pas encore la clé post-quantique, jusqu’à ce qu’il l’ait. Les signatures restent classiques elles aussi&nbsp;: on ne peut pas les falsifier aujourd’hui, et un futur ordinateur quantique ne le pourrait qu’à partir du jour où il existe.</p>
+</details>
+
+<h2>Ce que Siflo ne fait pas</h2>
+<ul class="points">
+  <li><b>Elle ne masque pas votre connexion.</b> En ligne, un relais voit l’adresse IP du téléphone pendant la connexion, sans la garder&nbsp;; Google ou Apple voient quand le téléphone est réveillé. Un VPN masque l’adresse.</li>
+  <li><b>Elle ne partage pas internet.</b> Le téléphone qui capte fait passer les messages Siflo, pas vos autres applications.</li>
+  <li><b>Elle ne remplace pas le 112.</b> Le SOS le complète.</li>
+</ul>
+
+<h2>Française, basée à Paris</h2>
+<ul class="points">
+  <li><b>Éditée par Guardia SAS,</b> société française (SIREN 910&nbsp;991&nbsp;140). Gratuite, sans annonces ni abonnement, pour toujours.</li>
+  <li><b>Paul Asquin, fondateur, est à Paris.</b> Vingt minutes suffisent pour vous montrer deux téléphones qui se parlent sans réseau, dans votre rédaction.</li>
+</ul>
+
+<h2>Parlons-en</h2>
+<div class="actions">
+  <a class="open" href="mailto:contact@siflo.app?subject=Siflo%20pour%20notre%20r%C3%A9daction">Écrire à Paul, fondateur</a>
+  <a class="store pdf" href="siflo-reporters-fr.pdf"><span><b>La fiche en PDF</b><small>Une page, à transmettre</small></span></a>
+  <a class="store" href="mailto:contact@siflo.app?subject=R%C3%A9sum%C3%A9%20de%20s%C3%A9curit%C3%A9%20de%20Siflo"><span><b>Résumé de sécurité</b><small>Sur demande</small></span></a>
+</div>
+<p class="note">contact@siflo.app · <a href="../demo-fr/">Siflo en 37&nbsp;s</a> · <a href="../labs/">Portée et chiffrement en détail</a> · Vous écrivez sur Siflo&nbsp;? <a href="../presse/">L’espace presse</a> · Guardia SAS</p>
+</section>
+
+<section lang="en" data-title="Siflo for journalists" hidden>
+<p class="eyebrow">For journalists</p>
+<h1>Your team in touch, even when the network fails.</h1>
+<p class="lead">In a crowd that saturates the tower, a basement, a cut-off area: Siflo passes messages, photos and voice notes from phone to phone. Free, end-to-end encrypted, no account and no phone number, on Android and iPhone.</p>
+
+<h2>What Siflo gives a team in the field</h2>
+<ul class="points">
+  <li><b>No network needed.</b> Bluetooth and nearby Wi-Fi, from phone to phone, up to 12&nbsp;hops; 100 to 300&nbsp;m between two phones in the open (estimate), 80&nbsp;m measured underground.</li>
+  <li><b>One phone with signal is enough.</b> It carries the whole team’s Siflo messages over the internet, up to the desk. It helps a colleague with no local plan, a foreign SIM or a phone that gets poor reception. It does not share the internet with other apps.</li>
+  <li><b>Photos, voice notes, talkie.</b> And where each colleague is, on an offline map, if they choose to share their position.</li>
+  <li><b>No account, no number.</b> Nothing to create, no phone number to hand out. A group is joined by scanning a code, even without network.</li>
+  <li><b>Over long distances.</b> Meshtastic-compatible LoRa radios carry short messages up to 7&nbsp;km in open ground (estimate).</li>
+</ul>
+
+<h2>Encryption at the state of the art</h2>
+<ul class="points">
+  <li><b>End to end.</b> Private conversations on the principle of Signal, a fresh key for each message; in a group, a key that changes every day and whenever a member leaves.</li>
+  <li><b>Post-quantum since version 0.41.</b> Siflo combines the classic X25519 with ML-KEM-768, the NIST standard (FIPS&nbsp;203), as Signal and Apple iMessage do, for private conversations between phones that hold each other’s key, for a group’s new keys, and for the answers to requests to join a group or to write through a link. Private conversations also renew their post-quantum keys as they go. Messages in a group whose code was scanned in person never depended on public-key cryptography: a recording of them stays out of reach.</li>
+  <li><b>Checked by formal proofs.</b> ProVerif, Tamarin and TLA+ models. The security summary (PDF) and the code are available on request.</li>
+  <li><b>Relays that cannot read.</b> They keep encrypted messages 48&nbsp;hours at most.</li>
+  <li><b>Locked with your fingerprint.</b> An option asks for the fingerprint, face or phone code to open Siflo; notifications then hide the messages. SOS and signals still work, locked.</li>
+  <li><b>No identity asked.</b> No account, no number, no email. The relays keep no IP address.</li>
+</ul>
+<details>
+  <summary>What is still classical</summary>
+  <p>A request to join a group or to write to someone through a link (who asks, and what they first write); who talks to whom and when; answers to an SOS; the encryption of the Bluetooth links between phones (its contents stay end-to-end encrypted); the LoRa backup channel of a private conversation; a conversation with someone whose post-quantum key the phone does not hold yet, until it does. Signatures stay classical too: they cannot be forged today, and a future quantum computer forges them only from the day it exists.</p>
+</details>
+
+<h2>What Siflo does not do</h2>
+<ul class="points">
+  <li><b>It does not hide your connection.</b> Online, a relay sees the phone’s IP address while it is connected, without keeping it; Google or Apple see when the phone is woken. A VPN hides the address.</li>
+  <li><b>It does not share the internet.</b> The phone with signal passes Siflo messages, not your other apps.</li>
+  <li><b>It does not replace the emergency number.</b> The SOS adds to it.</li>
+</ul>
+
+<h2>French, based in Paris</h2>
+<ul class="points">
+  <li><b>Published by Guardia SAS,</b> a French company (SIREN 910&nbsp;991&nbsp;140). Free, no ads, no subscription, for good.</li>
+  <li><b>Paul Asquin, founder, is in Paris.</b> Twenty minutes are enough to show you two phones talking with no network, in your newsroom.</li>
+</ul>
+
+<h2>Let’s talk</h2>
+<div class="actions">
+  <a class="open" href="mailto:contact@siflo.app?subject=Siflo%20for%20our%20newsroom">Email Paul, founder</a>
+  <a class="store pdf" href="siflo-reporters-en.pdf"><span><b>One-page PDF</b><small>To pass on</small></span></a>
+  <a class="store" href="mailto:contact@siflo.app?subject=Siflo%20security%20summary"><span><b>Security summary</b><small>On request</small></span></a>
+</div>
+<p class="note">contact@siflo.app · <a href="../demo-en/">Siflo in 37&nbsp;s</a> · <a href="../en/labs/">Range and encryption in detail</a> · Writing about Siflo? <a href="../presse/">The press kit</a> · Guardia SAS</p>
+</section>
+</main>
+<script src="../js/organisateurs.js"></script>
+</body>
+</html>

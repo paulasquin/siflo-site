@@ -160,3 +160,22 @@ button.store { font: inherit; color: inherit; cursor: pointer; text-align: left;
   .organizers .actions .open::after { content: " · paul@siflo.app · siflo.app/organisateurs"; color: #000; font-weight: 400; }
   @page { size: A4; margin: 12mm 10mm; }
 }
+
+/* /reporters: the page for journalists, on the organisers' layout (FR/EN in place, js/organisateurs.js). */
+.reporters details { margin: .4em 0 0 1.1em; }
+.reporters details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.reporters details p { margin: .5em 0 0; }
+@media print {
+  .reporters details > *:not(summary) { display: block; }
+  .reporters details summary { list-style: none; color: #000; }
+  .reporters .actions .open::after { content: " · contact@siflo.app · siflo.app/reporters"; }
+}
+@media print { .reporters details::details-content { content-visibility: visible; display: block; } }
+@media print {
+  .reporters { font-size: 10.5px; }
+  .reporters .lead { margin: .4em 0; }
+  .reporters .eyebrow { margin-top: .4em; }
+  .reporters h2 { margin: .8em 0 .15em; }
+  .reporters .points li { margin: .2em 0; }
+  @page { margin: 9mm 9mm; }
+}

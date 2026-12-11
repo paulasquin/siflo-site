@@ -1,4 +1,4 @@
-// /organisateurs: the page for festival organisers, French and English in place.
+// /organisateurs and /reporters: pages for festival organisers and for journalists, French and English in place.
 // Same language pick as the other pages: ?lang=, then the saved choice, then the browser.
 let saved = null;
 try { saved = localStorage.getItem('lang'); } catch (e) {}
