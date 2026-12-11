@@ -16,3 +16,13 @@ document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener
   history.replaceState(null, '', url);
   setLang(b.dataset.lang);
 }));
+
+// /reporters: the film's poster until a click, then the YouTube player in its place (nothing from YouTube before), as on /labs.
+document.querySelectorAll('.hero.film').forEach(box => box.querySelector('.film-play').addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+  f.title = box.querySelector('img').alt;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  box.replaceChildren(f);
+  box.classList.add('playing');
+}, { once: true }));
