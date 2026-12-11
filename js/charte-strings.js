@@ -71,8 +71,8 @@ export const CHARTE_STRINGS = {
     'pt.no1': 'Presenting Siflo as a replacement for 112, the whistle or the radio.',
     'pt.no2': 'Promising that messages always get through.',
     'pt.no3': 'Placing the logo next to another logo without talking to us first.',
-    'pt.contact': 'A question, another use? Write to <a href="mailto:contact@siflo.app">contact@siflo.app</a>.',
+    'pt.contact': 'A question, another use? Write to <span class="mail">contact@siflo.app</span>.',
     'foot.tag': 'Be the relay.', 'foot.aria': 'Links', 'foot.home': 'About', 'foot.labs': 'Labs', 'foot.press': 'Press',
-    'foot.privacy': 'Privacy', 'foot.contact': 'Contact', 'foot.legal': 'Siflo is published by Guardia SAS · SIREN 910 991 140',
+    'foot.privacy': 'Privacy', 'foot.legal': 'Siflo is published by Guardia SAS · SIREN 910 991 140',
   },
 };
