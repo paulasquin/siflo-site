@@ -651,9 +651,9 @@ main { position: relative; z-index: 2; }
 /* ---------- activity: the chips above the hero title (js/activity.js) ---------- */
 .act-ico { width: 18px; height: 18px; flex: none; fill: currentColor; }
 .hero-ids { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
-.hero-ids button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px 6px 10px; white-space: nowrap; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(var(--bg-rgb), .45); color: var(--ink); font: 500 13.5px var(--f-text); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-shadow: 0 1px 2px rgba(0, 0, 0, .6); transition: border-color .25s, background .25s, color .25s; }
+.hero-ids :is(button, a) { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px 6px 10px; white-space: nowrap; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(var(--bg-rgb), .45); color: var(--ink); font: 500 13.5px var(--f-text); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-shadow: 0 1px 2px rgba(0, 0, 0, .6); transition: border-color .25s, background .25s, color .25s; }
 .hero-ids .act-ico { color: var(--c); }
-.hero-ids button:hover, .hero-ids button:focus-visible { border-color: rgba(var(--c-rgb), .8); background: rgba(var(--c-rgb), .14); }
+.hero-ids :is(button, a):hover, .hero-ids :is(button, a):focus-visible { border-color: rgba(var(--c-rgb), .8); background: rgba(var(--c-rgb), .14); }
 .hero-ids button[aria-current] { border-color: var(--chip-on, var(--accent)); background: var(--chip-on, var(--accent)); color: var(--on-accent); font-weight: 600; text-shadow: none; cursor: default; }
 .hero-ids button[aria-current] .act-ico { color: inherit; }
 .hero-ids [data-activity="general"] { --c: #ffb27a; --c-rgb: 255, 178, 122; }
@@ -661,6 +661,7 @@ main { position: relative; z-index: 2; }
 .hero-ids [data-activity="mountain"] { --c: #7dd3fc; --c-rgb: 56, 189, 248; }
 .hero-ids [data-activity="cave"] { --c: #fbc84f; --c-rgb: 245, 179, 36; }
 .hero-ids [data-activity="gathering"] { --c: #e879f9; --c-rgb: 217, 70, 239; }
+.hero-ids [data-page="reporters"] { --c: #cbd5e1; --c-rgb: 203, 213, 225; text-decoration: none; }
 
 /* The presentation film (js/main.js): a 9:16 card at the right of the hero, under the buttons on smaller screens. */
 .hero-film { --hf-w: min(22vw, calc((100svh - 240px) * 9 / 16), 380px); position: absolute; z-index: 2; right: var(--pad); top: 40px; bottom: 0; margin: auto 0; width: var(--hf-w); height: calc(var(--hf-w) * 16 / 9); border-radius: 22px; overflow: hidden; background: #000; border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .85), 0 0 0 6px rgba(var(--accent-rgb), .08); }
@@ -678,7 +679,7 @@ main { position: relative; z-index: 2; }
 }
 @media (max-width: 600px) {
   .hero-ids { gap: 6px; margin-bottom: 20px; }
-  .hero-ids button { padding: 5px 11px 5px 8px; font-size: 12.5px; }
+  .hero-ids :is(button, a) { padding: 5px 11px 5px 8px; font-size: 12.5px; }
   .hero-ids .act-ico { width: 16px; height: 16px; }
 }
 @media (max-width: 860px) {
