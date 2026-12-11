@@ -1,4 +1,4 @@
-// Act · mesh — a contour map of the gorge (a ridge for the mountain, a site plan for gatherings,
+// Act · mesh — a contour map of the gorge (a ridge for the mountain, a site plan for events,
 // a cave survey for caving). Signals hop from phone to phone over
 // Bluetooth, a member on the ridge bridges a distant subgroup through the blind
 // relay, a member who fell behind upstream gets the stored message back in range,

@@ -1,4 +1,4 @@
-// Act · hero for gatherings — a festival at night: a stage with its light beams sweeping the haze,
+// Act · hero for events — a festival at night: a stage with its light beams sweeping the haze,
 // a crowd holding up its phones, a saturated cell tower and the first-aid post at the edge. Julie,
 // volunteering by the stage, needs the first-aid post while the saturated tower lets nothing
 // through; then her message (someone collapsed in the front row) hops from phone to phone through

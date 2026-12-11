@@ -2,7 +2,7 @@
 // field cases, and each identity's own page. Pure data, so that tools/activities.py reads it too.
 // The page itself (index.html, js/strings.js) speaks for the general identity, « Partout »; every
 // other identity writes its own texts over it, canyon included.
-/** Colours of the 3D acts: the phones' glow, the signal close-up and the contour map (a ridge for the mountain, a cave survey and a festival site plan for caving and gatherings). */
+/** Colours of the 3D acts: the phones' glow, the signal close-up and the contour map (a ridge for the mountain, a cave survey and a festival site plan for caving and events). */
 export const THEMES = {
   // No hero act for the general identity (a still dusk sky in css/style.css), only these colours for the later acts.
   general: {
@@ -256,13 +256,13 @@ export const PAGES = {
     fr: {
       path: '/festival/',
       title: 'Siflo — communication en festival, même quand le réseau sature',
-      description: 'Festivals, événements, équipes de bénévoles\u202f: messages, signaux et SOS de téléphone en téléphone quand les antennes saturent. Application gratuite, chiffrée, sans compte.',
+      description: 'Événements, festivals, équipes de bénévoles\u202f: messages, signaux et SOS de téléphone en téléphone quand les antennes saturent. Application gratuite, chiffrée, sans compte.',
       og: 'Siflo — Restez en contact, même quand le réseau sature.',
     },
     en: {
       path: '/en/festival/',
       title: 'Siflo — communication at festivals, even when the network jams',
-      description: 'Festivals, events, volunteer teams: messages, signals and SOS from phone to phone when the cell towers saturate. Free, encrypted app, no account.',
+      description: 'Events, festivals, volunteer teams: messages, signals and SOS from phone to phone when the cell towers saturate. Free, encrypted app, no account.',
       og: 'Siflo — Stay in touch, even when the network jams.',
     },
   },

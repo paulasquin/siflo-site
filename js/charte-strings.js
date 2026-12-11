@@ -43,7 +43,7 @@ export const CHARTE_STRINGS = {
     'col.linen': 'Linen', 'col.linen.use': 'Text on dark backgrounds.',
     'col.f.h': 'Function colours', 'col.f.sub': 'Reserved for their role in the app.', 'col.f.talk': 'Walkie-talkie',
     'col.a.h': 'Activity colours', 'col.a.sub': 'One shade per activity on the website. The app icon stays orange.',
-    'col.a.general': 'Everywhere', 'col.a.mountain': 'Mountain', 'col.a.cave': 'Caving', 'col.a.gathering': 'Gatherings',
+    'col.a.general': 'Everywhere', 'col.a.mountain': 'Mountain', 'col.a.cave': 'Caving', 'col.a.gathering': 'Events',
     'font.h': 'Fonts',
     'font.sub': 'Three open fonts (SIL Open Font License).',
     'font.display': 'Headings and the brand name. Light (300) for large headings, semibold (600) for “Siflo”.',
