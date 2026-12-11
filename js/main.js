@@ -8,7 +8,7 @@ import { setupIdMerge } from './idmerge.js?v=sports';
 import {
   $, $$, capture, debug, lenis, setupAnchors, webglOK, setupStage, bindActs, setupPanels, setupReveals,
   setupNav, setupLightbox, finishBoot,
-} from './kit/page.js?v=arrival';
+} from './kit/page.js?v=fast';
 
 registerStrings(STRINGS);
 

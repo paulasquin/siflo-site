@@ -213,16 +213,18 @@ export function setupVideo() {
  * end values, props cleared at the end, and a safety net if a tween is ever cut short
  * (seen on Android Chrome: a frozen intro leaves the hero invisible).
  */
-export function heroIntro() {
+export function heroIntro({ fast = false } = {}) {
   const words = $$('.ht-word:not(.ht-glow)');
   const split = new SplitText(words, { type: 'chars' });
   const glow = $('.ht-glow');
   const rest = $$('.hero-ids, .hero-film, .hero-sub, .hero-kpis, .hero-range, .hero-cta, .scroll-cue, .hud');
   const all = [glow, ...rest].filter(Boolean);
   const done = () => { split.revert(); gsap.set(all, { clearProps: 'opacity,transform,translate' }); };
-  gsap.fromTo(split.chars, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3, ease: 'expo.out', stagger: 0.035, delay: 0.3 });
-  if (glow) gsap.fromTo(glow, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6, ease: 'expo.out', delay: 0.75 });
-  gsap.fromTo(rest, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.09, delay: 0.9, onComplete: done });
+  // fast: after an identity switch, the same moves in about half a second.
+  const k = fast ? 0.35 : 1;
+  gsap.fromTo(split.chars, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3 * k, ease: 'expo.out', stagger: 0.035 * k * k, delay: 0.3 * k * k });
+  if (glow) gsap.fromTo(glow, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.6 * k, ease: 'expo.out', delay: 0.75 * k * k });
+  gsap.fromTo(rest, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1 * k, ease: 'power3.out', stagger: 0.09 * k * k, delay: 0.9 * k * k, onComplete: done });
   setTimeout(() => {
     if (all.some((e) => getComputedStyle(e).opacity < 0.99)) { gsap.killTweensOf([...all, ...split.chars]); done(); }
   }, 4500);
@@ -240,8 +242,10 @@ export function loaderProgress({ from = 1013, to = 1 } = {}) {
 /** Hide the loader, start scrolling, restore the scroll position after a language switch, play the hero intro. */
 export async function finishBoot() {
   ScrollTrigger.refresh();
-  await new Promise((r) => setTimeout(r, 350));
-  $('#loader')?.classList.add('done');
+  let fast = false;
+  try { fast = !!sessionStorage.getItem('fastBoot'); sessionStorage.removeItem('fastBoot'); } catch (e) { /* private mode */ }
+  if (!fast) await new Promise((r) => setTimeout(r, 350));
+  $('#loader')?.classList.add('done', ...(fast ? ['fast'] : []));
   document.body.classList.remove('is-loading');
   lenis?.start();
   let back = null;
@@ -250,5 +254,5 @@ export async function finishBoot() {
     if (lenis) lenis.scrollTo(+back, { immediate: true, force: true });
     else window.scrollTo(0, +back);
   }
-  heroIntro();
+  heroIntro({ fast });
 }

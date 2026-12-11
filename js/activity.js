@@ -42,10 +42,10 @@ export function setupActivitySwitch() {
     if (a === activity()) return;
     save(a);
     document.documentElement.dataset.activity = a;
-    document.body.classList.add('switching');
+    // The next page boots fast (finishBoot): a short fade and intro instead of the first visit's.
+    try { sessionStorage.setItem('fastBoot', '1'); } catch (e) { /* private mode */ }
     // Each identity has its own address (PAGES): /canyon/, /en/caving/… and / for the general one.
-    const url = new URL(PAGES[a][LANG].path, location.origin);
-    setTimeout(() => { scrollTo(0, 0); location.assign(url); }, 450);
+    location.assign(new URL(PAGES[a][LANG].path, location.origin));
   }));
   setupSports();
   setupSep();
