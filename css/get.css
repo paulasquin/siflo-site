@@ -81,8 +81,6 @@ a.store:hover { border-color: rgba(255, 255, 255, .5); }
 .wl .logo svg { height: 16px; width: auto; flex: none; }
 .wl .logo.az { font: 700 12.5px var(--f-text); letter-spacing: .14em; }
 .wl small { font: 500 9.5px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--peach); }
-.wl .soon > * { opacity: .6; }
-.wl .soon small { color: var(--ink-3); }
 .only-ios, [data-os="ios"] .no-ios { display: none; }
 [data-os="ios"] .only-ios { display: inline; }
 
