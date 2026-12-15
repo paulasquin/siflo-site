@@ -17,6 +17,10 @@ if (!link) {
   document.querySelectorAll('.open').forEach(a => {
     a.href = android ? `intent://siflo.app${path}#Intent;scheme=https;package=app.siflo;end` : 'https://open.siflo.app' + path;
   });
+  // On a phone, only its own store.
+  document.querySelectorAll('button.copy').forEach(b => {
+    if (phone && b.dataset.store.includes(android ? 'apps.apple.com' : 'play.google.com')) b.closest('.stores').hidden = true;
+  });
   document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', () => {
     const open = () => { location.href = b.dataset.store; };
     Promise.resolve().then(() => navigator.clipboard.writeText(link)).then(open, open);
