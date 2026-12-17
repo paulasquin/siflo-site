@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Adresse avec des majuscules (siflo.app/Paul dicté ou recopié) : on retente en minuscules, en gardant ?… et #…. -->
+<script>
+var p = location.pathname, l = p.toLowerCase();
+if (l !== p) location.replace(l + location.search + location.hash);
+</script>
+<title>Siflo · page introuvable</title>
+<link rel="icon" href="/assets/icon.png">
+</head>
+<body>
+<p>Cette page n’existe pas. <a href="/">Aller sur siflo.app</a></p>
+<p lang="en">This page does not exist. <a href="/en/">Go to siflo.app</a></p>
+</body>
+</html>
