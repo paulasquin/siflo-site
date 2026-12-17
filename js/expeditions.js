@@ -85,6 +85,39 @@ const EPISODES = [
       Threads: 'https://www.threads.com/@siflo.app/post/DgNq922DOg0',
     },
   },
+  {
+    n: '07', yt: '1R22etBoEoE', poster: 'dubouloz.jpg',
+    date: ['13-18 janvier 2022', '13-18 January 2022'],
+    title: ['Charles Dubouloz', 'Charles Dubouloz'],
+    sub: ['Seul en hiver, face nord des Grandes Jorasses', 'Alone in winter on the north face of the Grandes Jorasses'],
+    text: ['Cinq nuits seul dans un hamac, suspendu dans la face nord des Grandes Jorasses. Le 13 janvier 2022, Charles Dubouloz s’engage seul dans Rolling Stones, ouverte en 1979 par quatre grimpeurs tchèques à gauche de l’éperon Walker, avec 35&nbsp;kg de matériel. Il grimpe chaque longueur, redescend, puis hisse ses sacs&nbsp;; la nuit, il dort dans son hamac par −30&nbsp;°C ressentis. Le 18 janvier à 16&nbsp;h&nbsp;44, il sort au soleil au sommet de la pointe Walker (4&nbsp;208&nbsp;m)&nbsp;: personne n’avait encore gravi cette voie seul en hiver. Il le raconte dans le film «&nbsp;De l’ombre à la lumière&nbsp;», de Sébastien Montaz-Rosset, sur Uptrack.',
+      'Five nights alone in a hammock, hanging on the north face of the Grandes Jorasses. On 13 January 2022, Charles Dubouloz sets off alone up Rolling Stones, opened in 1979 by four Czech climbers left of the Walker Spur, with 35&nbsp;kg of gear. He climbs each pitch, goes back down, then hauls his bags; at night he sleeps in his hammock at −30&nbsp;°C felt. On 18 January at 4:44 pm he steps into the sun on top of Pointe Walker (4,208&nbsp;m): nobody had climbed the route solo in winter before. He tells the story in the film “De l’ombre à la lumière” by Sébastien Montaz-Rosset, on Uptrack.'],
+    credits: ['Relief et image&nbsp;: IGN (LiDAR HD, BD ORTHO), Copernicus Sentinel-2 côté italien. Tracé&nbsp;: Rolling Stones, calé sur «&nbsp;Grandes Jorasses - Tracé des voies&nbsp;» (Michmuch38, L. Besson, Wikimedia Commons, CC BY-SA 3.0). Musique&nbsp;: «&nbsp;Five Armies&nbsp;», Kevin MacLeod (incompetech.com), CC BY 4.0.',
+      'Terrain and imagery: IGN (LiDAR HD, BD ORTHO), Copernicus Sentinel-2 on the Italian side. Route: Rolling Stones, fitted to “Grandes Jorasses - Tracé des voies” (Michmuch38, L. Besson, Wikimedia Commons, CC BY-SA 3.0). Music: “Five Armies”, Kevin MacLeod (incompetech.com), CC BY 4.0.'],
+    also: {
+      Instagram: 'https://www.instagram.com/siflo.app/reel/DgfhqrHot7y/',
+      X: 'https://x.com/sifloapp/status/2128525242150649900',
+      Bluesky: 'https://bsky.app/profile/siflo.app/post/3n3roowdxis2u',
+      Threads: 'https://www.threads.com/@siflo.app/post/DgfioNmjCJt',
+    },
+  },
+  {
+    n: '08', yt: 'eG4XBJamsuA', poster: 'geant-ame.jpg',
+    date: ['11 avril 2025', '11 April 2025'],
+    title: ['Géant dans l’âme', 'Géant dans l’âme'],
+    sub: ['Une voie ouverte en un jour sur la Dent du Géant', 'A route opened in one day on the Dent du Géant'],
+    text: ['Une seule journée pour ouvrir une voie. Le 11 avril 2025, le fœhn est annoncé pour le lendemain&nbsp;: Kilian Moni, Arthur Poindefert et Mathis Garayt attaquent la face nord de la Dent du Géant à 11&nbsp;h&nbsp;30, en crampons et piolets en bas, en chaussons et mains nues en haut. Dans la longueur clé, le piolet de Kilian ripe&nbsp;: il chute et se tord la cheville. Arthur passe en tête, et Kilian continue de grimper avec Mathis. Vers 20&nbsp;h, tous les trois arrivent au pied de la Vierge du sommet&nbsp;: Géant dans l’âme (500&nbsp;m, M8+) est ouverte. Les Piolets d’Or l’ont citée parmi les ascensions marquantes de 2025. Leur aventure est racontée dans le film «&nbsp;Un jour pour ouvrir&nbsp;», sur Uptrack.',
+      'One single day to open a new route. On 11 April 2025, with the föhn due the next day, Kilian Moni, Arthur Poindefert and Mathis Garayt start up the north face of the Dent du Géant at 11:30 am, in crampons with ice axes low down, in rock shoes and bare hands higher up. On the crux, Kilian’s axe slips: he falls and twists his ankle. Arthur takes the lead, and Kilian keeps climbing with Mathis. Around 8 pm all three reach the Madonna on the summit: Géant dans l’âme (500&nbsp;m, M8+) is open. The Piolets d’Or listed it among the notable ascents of 2025. Their adventure is told in the film “Un jour pour ouvrir”, on Uptrack.'],
+    credits: ['Relief et image&nbsp;: IGN (LiDAR HD, BD ORTHO), Copernicus Sentinel-2 côté italien. Tracé&nbsp;: Géant dans l’âme, calé sur le topo du film «&nbsp;Un jour pour ouvrir&nbsp;» (Uptrack). Photographes de l’ascension&nbsp;: Mathieu Garcia et Florent Irion. Musique&nbsp;: «&nbsp;Sentinel&nbsp;», Scott Buckley (scottbuckley.com.au), CC BY 4.0.',
+      'Terrain and imagery: IGN (LiDAR HD, BD ORTHO), Copernicus Sentinel-2 on the Italian side. Route: Géant dans l’âme, after the topo of the film “Un jour pour ouvrir” (Uptrack). Photographers of the climb: Mathieu Garcia and Florent Irion. Music: “Sentinel” by Scott Buckley (scottbuckley.com.au), CC BY 4.0.'],
+    also: {
+      Instagram: 'https://www.instagram.com/siflo.app/reel/DhDwvT8BKXU/',
+      TikTok: 'https://www.tiktok.com/@siflo.app/video/7720341630997302567',
+      X: 'https://x.com/sifloapp/status/2133626615040999567',
+      Bluesky: 'https://bsky.app/profile/siflo.app/post/3n4v3leyvik2w',
+      Threads: 'https://www.threads.com/@siflo.app/post/DhDzW7gDMkS',
+    },
+  },
 ];
 
 const UI = {
