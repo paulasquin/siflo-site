@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siflo sur F-Droid</title>
+<meta name="description" content="Le dépôt F-Droid de Siflo, pour les téléphones sans services Google : la même app que sur Google Play, sans aucune bibliothèque Google.">
+<meta property="og:title" content="Siflo sur F-Droid">
+<meta property="og:description" content="Le dépôt F-Droid de Siflo, pour les téléphones sans services Google : la même app que sur Google Play, sans aucune bibliothèque Google.">
+<meta property="og:image" content="https://siflo.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://siflo.app/fdroid/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0b09">
+<link rel="canonical" href="https://siflo.app/fdroid/">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../css/get.css">
+<style>
+  .addr { display: grid; gap: 8px; text-align: left; border: 1px solid var(--line-2); background: var(--card); border-radius: 18px; padding: 14px; }
+  .addr b { font: 500 10.5px var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+  .addr code { font: 13px/1.45 var(--f-mono); color: var(--ink); overflow-wrap: anywhere; user-select: all; }
+  .qr img { width: 112px; height: 112px; background: #fff; padding: 4px; border-radius: 10px; }
+  .steps { margin: 28px 0 0; padding-left: 22px; text-align: left; color: var(--ink-2); font-size: 14.5px; display: grid; gap: 8px; }
+  .steps a { color: var(--orange-2); }
+</style>
+<script>
+  // The add button on Android (css/get.css: .on-android), the QR code elsewhere.
+  (function (ua) {
+    document.documentElement.dataset.os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop';
+  })(navigator.userAgent);
+</script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="top">
+  <a class="brand" href="../"><img src="../assets/icon.png" alt="">Siflo</a>
+  <nav class="lang-switch" aria-label="Langue · Language"><button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" lang="en">EN</button></nav>
+</div>
+<main>
+<section lang="fr" data-title="Siflo sur F-Droid">
+  <div class="hero">
+    <div class="mark"><img src="../assets/icon.png" alt="" width="84" height="84"></div>
+    <p class="eyebrow">Sans services Google</p>
+    <h1>Siflo sur <em>F-Droid.</em></h1>
+    <p class="lead">La même app que sur Google Play, construite sans aucune bibliothèque Google, dans le dépôt F-Droid de Siflo.</p>
+    <div class="cta">
+      <div class="main on-android">
+        <a class="store primary" href="fdroidrepos://fdroid.siflo.app/repo?fingerprint=0AF509E7E514307D0B3E4EC3735362A265C808571886C0E87EAA4A22003FBBE0"><span><small>Avec l’app F-Droid</small><b>Ajouter le dépôt</b></span></a>
+      </div>
+      <div class="qr on-desktop on-ios on-nojs">
+        <img src="qr.svg" alt="QR code du dépôt F-Droid de Siflo">
+        <p><strong>Scannez depuis F-Droid</strong>Réglages › Dépôts › + , puis le QR code.</p>
+      </div>
+      <div class="addr on-android on-ios on-desktop on-nojs">
+        <b>Adresse</b><code>https://fdroid.siflo.app/repo</code>
+        <b>Empreinte</b><code>0AF509E7E514307D0B3E4EC3735362A265C808571886C0E87EAA4A22003FBBE0</code>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>Installez <a href="https://f-droid.org/">F-Droid</a>.</li>
+      <li>Ajoutez le dépôt : bouton, QR code ou adresse.</li>
+      <li>Cherchez Siflo, installez.</li>
+    </ol>
+  </div>
+  <div class="more">
+    <ul class="pts">
+      <li><i aria-hidden="true">−</i><div><b>Sans Google, donc sans…</b><span>Wi-Fi Nearby, montre Wear OS ou Garmin, pourboires ni notifications push : relais internet allumé, Siflo interroge le relais elle-même, un peu plus gourmand en batterie.</span></div></li>
+      <li><i aria-hidden="true">≠</i><div><b>Pas de passage direct depuis Google Play</b><span>Signée avec la clé de Siflo : elle ne met pas à jour une Siflo installée depuis Google Play. Désinstallez d’abord l’autre, ce qui efface ses conversations.</span></div></li>
+      <li><i aria-hidden="true">{ }</i><div><b>Pas un logiciel libre</b><span>Le code de Siflo n’est pas public, et ses relais sont les nôtres : F-Droid l’indique par ses anti-fonctionnalités.</span></div></li>
+    </ul>
+  </div>
+  <footer class="foot"><a href="../?lang=fr">Découvrir Siflo&nbsp;→</a><a href="../get/">Google Play et App Store</a></footer>
+</section>
+
+<section lang="en" data-title="Siflo on F-Droid" hidden>
+  <div class="hero">
+    <div class="mark"><img src="../assets/icon.png" alt="" width="84" height="84"></div>
+    <p class="eyebrow">No Google services</p>
+    <h1>Siflo on <em>F-Droid.</em></h1>
+    <p class="lead">The same app as on Google Play, built without any Google library, in Siflo’s own F-Droid repository.</p>
+    <div class="cta">
+      <div class="main on-android">
+        <a class="store primary" href="fdroidrepos://fdroid.siflo.app/repo?fingerprint=0AF509E7E514307D0B3E4EC3735362A265C808571886C0E87EAA4A22003FBBE0"><span><small>With the F-Droid app</small><b>Add the repository</b></span></a>
+      </div>
+      <div class="qr on-desktop on-ios on-nojs">
+        <img src="qr.svg" alt="QR code of Siflo’s F-Droid repository">
+        <p><strong>Scan from F-Droid</strong>Settings › Repositories › + , then the QR code.</p>
+      </div>
+      <div class="addr on-android on-ios on-desktop on-nojs">
+        <b>Address</b><code>https://fdroid.siflo.app/repo</code>
+        <b>Fingerprint</b><code>0AF509E7E514307D0B3E4EC3735362A265C808571886C0E87EAA4A22003FBBE0</code>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>Install <a href="https://f-droid.org/">F-Droid</a>.</li>
+      <li>Add the repository: button, QR code or address.</li>
+      <li>Search for Siflo, install.</li>
+    </ol>
+  </div>
+  <div class="more">
+    <ul class="pts">
+      <li><i aria-hidden="true">−</i><div><b>No Google, so no…</b><span>Nearby Wi-Fi, Wear OS or Garmin watch, tips or push notifications: with the internet relay on, Siflo asks the relay itself, which takes a little more battery.</span></div></li>
+      <li><i aria-hidden="true">≠</i><div><b>No direct switch from Google Play</b><span>Signed with Siflo’s own key: it does not update a Siflo installed from Google Play. Uninstall the other one first, which erases its conversations.</span></div></li>
+      <li><i aria-hidden="true">{ }</i><div><b>Not free software</b><span>Siflo’s code is not public and its relays are ours: F-Droid says so with its anti-features.</span></div></li>
+    </ul>
+  </div>
+  <footer class="foot"><a href="../?lang=en">About Siflo&nbsp;→</a><a href="../get/">Google Play and App Store</a></footer>
+</section>
+</main>
+</div>
+<script src="../js/get.js"></script>
+</body>
+</html>
