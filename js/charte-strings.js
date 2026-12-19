@@ -67,7 +67,7 @@ export const CHARTE_STRINGS = {
     'pt.do2': 'The light-background logo or the icon on light backgrounds; the dark-background logo or the white symbol on dark backgrounds and photos.',
     'pt.do3': 'A link to siflo.app.',
     'pt.do4': 'Google Play first, then the App Store, with their official badges.',
-    'pt.do5': 'The range as we state it: 100 to 300&nbsp;m from one phone to the next, in hand with line of sight.',
+    'pt.do5': 'The range as we state it: 100 to 300&nbsp;m between two phones, every member relays; up to 7&nbsp;km line of sight with a LoRa radio.',
     'pt.no1': 'Presenting Siflo as a replacement for 112, the whistle or the radio.',
     'pt.no2': 'Promising that messages always get through.',
     'pt.no3': 'Placing the logo next to another logo without talking to us first.',
