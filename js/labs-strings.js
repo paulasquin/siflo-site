@@ -30,7 +30,7 @@ export const LABS_STRINGS = {
     'rs.lg.y': 'Yes', 'rs.lg.p': 'Limited', 'rs.lg.n': 'No',
     'rs.n.k': 'Reading these figures', 'rs.n.h': 'A range is not a promise:<br><em>the terrain decides.</em>',
     'rs.n1h': 'One hop, then the next',
-    'rs.n1p': 'Each range covers a single hop, from one phone to the next. Every phone in the group relays the others\' messages, up to 12&nbsp;hops: the chain reaches much further than a single hop.',
+    'rs.n1p': 'Each range covers a single hop, from one phone to the next. Every phone in the group relays the others\' messages: the chain reaches much further than a single hop.',
     'rs.n2h': 'Long range takes two',
     'rs.n2p': 'It only works between two compatible phones. On iPhone, Siflo stays on standard Bluetooth, but a nearby Android can relay for it over long range.',
     'rs.n3h': 'Terrain matters more than the link',
