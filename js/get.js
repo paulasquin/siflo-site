@@ -19,6 +19,12 @@ document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener
   draw(t);
 }));
 
+// ?c=instagram: the channel the link was posted on, given to Google Play as the install's source instead of siflo.app.
+const channel = new URLSearchParams(location.search).get('c') || '';
+if (/^[a-z0-9-]{1,30}$/.test(channel)) document.querySelectorAll('a[href*="utm_source%3Dsiflo.app"]').forEach(a => {
+  a.href = a.href.replace('utm_source%3Dsiflo.app', `utm_source%3D${channel}`);
+});
+
 
 // Small value noise, and its contour lines (marching squares) drawn once into an offscreen canvas.
 function noise2(seed) {
