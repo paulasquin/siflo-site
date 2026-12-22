@@ -37,6 +37,10 @@ if (location.hash && (ios || android)) {
     document.querySelectorAll('.reopen').forEach(e => { e.hidden = true; });
     document.querySelectorAll(android ? '.store[href*="apps.apple.com"]' : '.store[href*="play.google.com"]').forEach(e => { e.hidden = true; });
     document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () =>
-      navigator.clipboard.writeText('https://siflo.app' + link).then(() => { b.textContent = '✓ ' + b.dataset.done; b.classList.add('done'); })));
+      navigator.clipboard.writeText('https://siflo.app' + link).then(() => { b.textContent = '✓ ' + b.dataset.done; b.classList.add('done'); }, () => {
+        // Refused (a chat app's own browser): the page as without the copy.
+        document.querySelectorAll('.paste').forEach(e => { e.hidden = true; });
+        document.querySelectorAll('.reopen').forEach(e => { e.hidden = false; });
+      })));
   }
 }
