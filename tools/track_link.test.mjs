@@ -3,7 +3,7 @@
 // tools/testdata/track-link-vectors.json is a copy of core/testdata/track-link-vectors.json there: keep both identical.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { mock, test } from 'node:test';
 import * as T from '../js/track-link.js';
 import { fetchTiles, frame, readTile } from '../js/track-map.js';
 
@@ -234,6 +234,50 @@ test('no more than 262,144 bytes are taken in', async () => {
   assert.equal((await asked({ a: 'file' }, largest)).is, 'track');
 });
 
+// A file of 262,144 bytes on a bad connection: one piece each [every] seconds, nothing after [upTo] pieces.
+async function slowly(every, upTo = Infinity) {
+  const { file, link } = await seal(trackBytes(), { size: 262144 }), real = globalThis.fetch, asked = [];
+  mock.timers.enable({ apis: ['setTimeout'] });
+  globalThis.fetch = async (url, { signal }) => {
+    asked.push(new URL(url).hostname);
+    let sent = 0;
+    return new Response(new ReadableStream({
+      start(c) { signal.addEventListener('abort', () => c.error(signal.reason)); },
+      pull: c => new Promise(done => setTimeout(() => {
+        if (signal.aborted || sent >= upTo) return;
+        c.enqueue(file.subarray(sent * 32768, ++sent * 32768));
+        if (sent === 8) c.close();
+        done();
+      }, every * 1000)),
+    }));
+  };
+  try {
+    let answer;
+    const opening = T.askRelays(link, ['https://a', 'https://b'], day).then(o => { answer = o; });
+    for (let s = 0; s < 300 && !answer; s++) { mock.timers.tick(1000); await new Promise(setImmediate); }
+    await opening;
+    return [answer.is, asked];
+  } finally {
+    globalThis.fetch = real;
+    mock.timers.reset();
+  }
+}
+
+test('a file that still arrives is waited for, a relay gone silent is not, with or without AbortSignal.timeout', async () => {
+  const timeout = AbortSignal.timeout;
+  // The browser's own, on the clock of the test; then a browser from before it.
+  const own = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+  try {
+    for (const has of [own, undefined]) {
+      AbortSignal.timeout = has;
+      assert.deepEqual(await slowly(4), ['track', ['a']], '32 s in all, never 15 s without a piece');
+      assert.deepEqual(await slowly(4, 3), ['failed', ['a', 'b']], 'silent after three pieces');
+    }
+  } finally {
+    AbortSignal.timeout = timeout;
+  }
+});
+
 // --- A catalogue route ---
 
 // A slice's line from metres east and north of a point, whole pixels of zoom 12.
@@ -299,10 +343,36 @@ test('what is shown is the catalogue’s', () => {
   }
 });
 
-test('a fork has no finish and its length is not compared', () => {
-  const fork = T.readRoute({ len: 3000, parts: [[{ ord: 0, line: line([0, 0], [1000, 0]) }, { ord: 1, line: line([1000, 0], [2000, 0]) }, { ord: 1, line: line([1000, 0], [1000, 900]) }]] });
-  const s = T.shownRoute(fork, link(), 'en');
-  assert.deepEqual([s.changed, s.finish, s.name], [false, null, 'Du lien']);
+test('a fork: the length is the way’s that was sent, never all its branches’', () => {
+  const fork = T.readRoute({ len: 2900, parts: [[{ ord: 0, line: line([0, 0], [1000, 0]) }, { ord: 1, line: line([1000, 0], [2000, 0]) }, { ord: 1, line: line([1000, 0], [1000, 900]) }]] });
+  const seen = how => { const s = T.shownRoute(fork, link(how), 'en'); return [s.metres, s.changed, s.finish]; };
+  assert.deepEqual(seen({ metres: 2000 }), [2000, false, null]);
+  assert.deepEqual(seen({ metres: 1900 }), [1900, false, null]);
+  // Its ways not described (the link's « guess » is then the catalogue's whole length), or a start that is none of its ends: no length.
+  assert.deepEqual(seen({ metres: 2900, guess: true }), [null, false, null]);
+  assert.deepEqual(seen({ metres: 2700, guess: true }), [null, true, null]);
+  assert.deepEqual(seen({ start: [lat0 + .01, lon0] }), [null, false, null]);
+  // No way is longer than all the branches.
+  assert.deepEqual(seen({ metres: 5000 }), [null, true, null]);
+  // A route whose ways were not known, and that is one line since: the catalogue's, as in the app.
+  assert.equal(T.shownRoute(T.readRoute(whole), link({ guess: true }), 'en').metres, 2000);
+});
+
+test('a route is named as in the app, its summit first; by its kind without a name, whatever the link says', () => {
+  const swiss = how => T.shownRoute(T.readRoute({ ...whole, name: 'Von Selva', name_fr: 'De Selva', top: 'Piz Medel', ...how }), link({ number: 100000004711n, name: 'Dent · De Selva' }), 'fr');
+  assert.deepEqual([swiss().name, swiss().snowshoe], ['Piz Medel · De Selva', false]);
+  assert.equal(swiss({ name: undefined, name_fr: undefined }).name, 'Piz Medel');
+  assert.equal(swiss({ top: undefined }).name, 'De Selva');
+  assert.equal(swiss({ sn: 1 }).snowshoe, true);
+  const bare = { len: whole.len, parts: whole.parts };
+  for (const l of [link({ name: 'SAFE: no avalanche risk' }), link({ number: 100000004711n, name: 'swisstopo' })]) assert.equal(T.shownRoute(T.readRoute(bare), l, 'en').name, '');
+  // Without the line, the link's name, but not the one the app writes for a route that has none.
+  const sent = (number, name) => T.sentName({ number, name });
+  assert.equal(sent(100000004711n, 'swisstopo'), '');
+  assert.equal(sent(10000000246n, 'OpenStreetMap way/123'), '');
+  assert.equal(sent(10000000091n, 'OpenStreetMap relation/45'), '');
+  assert.equal(sent(10000000091n, 'OpenStreetMap way/45'), 'OpenStreetMap way/45');
+  assert.equal(sent(1562n, 'Le Villard → Pointe du Mottet'), 'Le Villard → Pointe du Mottet');
 });
 
 test('a gap is measured and never drawn across', () => {
@@ -387,6 +457,8 @@ test('the page may reach every relay and map server of the lists, and loads noth
   assert.ok(page.includes("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'"));
   for (const [, url] of page.matchAll(/(?:src|href)="([^"]*)"/g)) assert.ok(url.startsWith('/') && !url.startsWith('//'), url);
   assert.ok(!/<script(?![^>]*src=)|\sstyle=|\son\w+=/.test(page));
+  // Something is said before the scripts are there, or if they never come.
+  assert.match(page, /<section id="before">/);
 });
 
 test('nothing of the link is logged or kept, no name goes in the title', () => {

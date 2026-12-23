@@ -2,6 +2,8 @@
 // vector tiles (docs/protocol.md, "Map of the area", in the app repository): the OpenStreetMap basemap and the contour lines, in
 // the colours of the app's (map-style/style.json there).
 
+import { ask } from './track-link.js';
+
 // The frame's height for a width of 1, its margin, and the width its tiles are chosen for: whatever the window, the same tiles.
 const TALL = 2 / 3, MARGIN = .08, WIDE = 640;
 
@@ -79,10 +81,10 @@ async function tilesOf(set, wanted, servers) {
   for (const server of servers) {
     try {
       // The area in the body, never in an address; as plain text, a request the browser sends without asking first.
-      const answer = await fetch(`${server}/v1/tiles`, { method: 'POST', body: JSON.stringify({ tiles: wanted.map(t => [set, t.z, (t.x % 2 ** t.z + 2 ** t.z) % 2 ** t.z, t.y]) }),
-        headers: { 'Content-Type': 'text/plain' }, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000) });
-      if (!answer.ok) continue;
-      const bytes = new Uint8Array(await answer.arrayBuffer()), sizes = new DataView(bytes.buffer);
+      const { status, bytes } = await ask(`${server}/v1/tiles`, () => Infinity, { method: 'POST', silence: 20000, headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ tiles: wanted.map(t => [set, t.z, (t.x % 2 ** t.z + 2 ** t.z) % 2 ** t.z, t.y]) }) });
+      if (status !== 200) continue;
+      const sizes = new DataView(bytes.buffer);
       let at = 0;
       return await Promise.all(wanted.map(async t => {
         const size = sizes.getUint32(at);

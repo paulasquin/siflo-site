@@ -178,29 +178,37 @@ function readGaps(body, n) {
 // list and this script come from the same place.
 export const addresses = list => list.split('\n').map(l => l.trim()).filter(l => l.startsWith('https://')).map(l => l.replace(/\/+$/, ''));
 
-// An answer's bytes, [most] at most; null beyond, the rest never read.
-async function bounded(answer, most) {
-  const reader = answer.body.getReader(), parts = [];
-  for (let size = 0; ;) {
-    const { done, value } = await reader.read();
-    if (done) return concat(...parts);
-    size += value.length;
-    if (size > most) { reader.cancel().catch(() => {}); return null; }
-    parts.push(value);
+// What [url] answers: {status, headers, bytes}; bytes is null past [most] of the status, the rest never read. Given up after [silence]
+// ms without a byte, never while they still come. Nothing of the visitor goes with a request, and nothing of it stays in the browser's
+// cache. No AbortSignal.timeout: it limits the whole time, and Safari has it from 16 on only.
+export async function ask(url, most, { silence = 15000, ...how } = {}) {
+  const stop = new AbortController();
+  let timer;
+  const heard = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), silence); };
+  heard();
+  try {
+    const answer = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error', ...how, signal: stop.signal });
+    const reader = answer.body.getReader(), parts = [], { status, headers } = answer;
+    for (let size = 0; ;) {
+      heard();
+      const { done, value } = await reader.read();
+      if (done) return { status, headers, bytes: concat(...parts) };
+      size += value.length;
+      if (size > most(status)) { reader.cancel().catch(() => {}); return { status, headers, bytes: null }; }
+      parts.push(value);
+    }
+  } finally {
+    clearTimeout(timer);
   }
 }
-
-// Nothing of the visitor goes with a request, and nothing of it stays in the browser's cache.
-const asking = () => ({ credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000) });
 
 // What one relay says of the file: its bytes, 'cancelled', 'none' (it says itself that it does not have it), else 'unknown'.
 async function askRelay(relay, id) {
   try {
-    const answer = await fetch(`${relay}/v1/files/${hex(id)}`, asking());
-    if (answer.status === 200) return await bounded(answer, MAX_FILE) ?? 'unknown';
-    const said = answer.status === 410 ? 'cancelled' : answer.status === 404 ? 'none' : null;
-    const body = said && await bounded(answer, 1000);
-    return body && JSON.parse(text(body))?.file === said ? said : 'unknown';
+    const { status, bytes } = await ask(`${relay}/v1/files/${hex(id)}`, status => status === 200 ? MAX_FILE : 1000);
+    if (status === 200) return bytes ?? 'unknown';
+    const said = status === 410 ? 'cancelled' : status === 404 ? 'none' : null;
+    return said && bytes && JSON.parse(text(bytes))?.file === said ? said : 'unknown';
   } catch (e) {
     return 'unknown';
   }
@@ -235,10 +243,10 @@ export async function askSlices(link, servers, wait = s => new Promise(done => s
   if (!slices) return null;
   for (const server of servers) for (let tries = 0; tries < 4; tries++) {
     try {
-      const answer = await fetch(`${server}/v1/${slices}/slices/${link.number % 64n}`, asking());
-      if (answer.status === 503 && answer.headers.get('Retry-After')) { await wait(Math.min(5, +answer.headers.get('Retry-After') || 5)); continue; }
-      if (answer.status !== 200) break;
-      return readRoute(JSON.parse(text(await bounded(answer, 1 << 22))).routes[link.number]);
+      const { status, headers, bytes } = await ask(`${server}/v1/${slices}/slices/${link.number % 64n}`, () => 1 << 22);
+      if (status === 503 && headers.get('Retry-After')) { await wait(Math.min(5, +headers.get('Retry-After') || 5)); continue; }
+      if (status !== 200) break;
+      return readRoute(JSON.parse(text(bytes)).routes[link.number]);
     } catch (e) {
       break;
     }
@@ -292,16 +300,28 @@ function uncredited(name, credit) {
   return own.slice(0, own.length - cut);
 }
 
-// What the page shows of a catalogue route read by its [link]: the catalogue's name, length and line, nothing the link says of them. A
-// route that forks or whose source draws it both ways has no finish, and its length is not compared: the link's is one way's.
+// The name in a route's link, but the one the app writes for a route without any (SkiRoute.name): that one is no title.
+export function sentName({ number, name }) {
+  const id = source(number).id, object = number - OSM_BASE;
+  return name === (id === 'ch' ? 'swisstopo' : id === 'osm' ? `OpenStreetMap ${object % 2n ? 'relation' : 'way'}/${object / 2n}` : '') ? '' : name;
+}
+
+// What the page shows of a catalogue route read by its [link]: the catalogue's name (as SkiRoute.name, a swisstopo route's summit first;
+// empty for none, whatever the link says) and line. Its length is the catalogue's, but for a route that forks or whose source draws it
+// both ways: that one is all its branches', so the link's, one way's, when it starts where the line does and is no longer than all of it;
+// none for a guess, its ways not described. Such a route has no finish.
 export function shownRoute(route, link, lang) {
   const lines = route.parts.flat();
   const plain = route.parts.every(part => part.every((line, i) => !i || distance(part[i - 1].at(-1), line[0]) <= JOIN_M));
   const ends = [lines[0][0], lines.at(-1).at(-1)];
   const start = link.guess ? null : lines.flatMap(l => [l[0], l.at(-1)]).find(p => distance(p, link.start) <= JOIN_M) ?? null;
+  const all = lines.reduce((sum, l) => l.reduce((m, p, i) => i ? m + distance(l[i - 1], p) : m, sum), 0);
+  // A way goes through each stretch once, and from one to the next.
+  const longer = link.metres > all + JOIN_M * lines.length;
   return {
-    name: route['name_' + lang] || route.name || link.name, credit: source(link.number).credit, metres: route.len, lines, endsHidden: false, gaps: partsApart(route.parts),
-    start, finish: plain && start === ends[0] && distance(...ends) > JOIN_M ? ends[1] : null, changed: plain && Math.abs(route.len - link.metres) > 1,
+    name: [route.top, route['name_' + lang] || route.name].filter(Boolean).join(' · '), snowshoe: route.sn === 1, credit: source(link.number).credit,
+    metres: plain ? route.len : start && !longer ? link.metres : null, lines, endsHidden: false, gaps: partsApart(route.parts),
+    start, finish: plain && start === ends[0] && distance(...ends) > JOIN_M ? ends[1] : null, changed: plain || link.guess ? Math.abs(route.len - link.metres) > 1 : longer,
   };
 }
 

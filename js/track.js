@@ -1,7 +1,7 @@
 // /t: the page of a link to a track (mockup docs/mockups/share-links.md of the app repository, S8, S8b, S22). The link's content sits
 // after the #, which the browser never sends: it stays in this page and goes in no request, title nor log. The maths and the
 // formats are in js/track-link.js, the drawing in js/track-map.js.
-import { addresses, askRelays, askSlices, fileName, gpx, length, parseLink, saysPartial, shownRoute, shownTrack, source } from './track-link.js';
+import { addresses, ask, askRelays, askSlices, fileName, gpx, length, parseLink, saysPartial, sentName, shownRoute, shownTrack, source } from './track-link.js';
 import { draw, fetchTiles, frame, placeOf } from './track-map.js';
 
 // [fr, en], the texts of the mockup's table under its keys.
@@ -10,6 +10,7 @@ const TEXTS = {
   track_loading: ['Chargement de la trace…', 'Loading the track…'],
   track_link_from: ['Trace reçue par lien', 'Track received by link'],
   kind_ski_route: ['Itinéraire de ski de rando', 'Ski-touring route'],
+  kind_snowshoe_route: ['Itinéraire de raquette', 'Snowshoe route'],
   track_ends_hidden: ['Départ et arrivée masqués', 'Start and finish hidden'],
   track_partial_suffix: ['tracé partiel', 'partial line'],
   track_gap: ['Tracé manquant · %1$s', 'Line missing · %1$s'],
@@ -44,6 +45,7 @@ const decimal = lang === 'fr' ? ',' : '.';
 const t = (key, ...args) => args.reduce((s, a, i) => s.replace(new RegExp(`%${i + 1}\\$[sd]`), () => a), TEXTS[key][lang === 'fr' ? 0 : 1]);
 const $ = id => document.getElementById(id);
 
+$('before').remove();
 document.documentElement.lang = lang;
 document.title = t('web_preview') + ' · Siflo';
 document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
@@ -79,11 +81,14 @@ function newer(address) {
   if (/#[\w-]+$/.test(address)) toSiflo(address);
 }
 
-// The way to Siflo under what is shown: on a phone its store, and the app itself; elsewhere the QR code, for a phone to scan.
+// The way to Siflo under what is shown: on a phone its store, and the app itself; elsewhere the QR code, for a phone to scan, once it
+// is drawn: a link longer than a code holds has none.
+let toScan = null;
 async function toSiflo(link) {
   const phone = ios || android;
+  toScan = link;
   $('install').hidden = !link || !phone;
-  $('scan').hidden = !link || phone;
+  $('scan').hidden = true;
   if (!link) return;
   if (phone) {
     const path = link.slice('https://siflo.app'.length);
@@ -94,15 +99,22 @@ async function toSiflo(link) {
     };
     return;
   }
-  const { qrcode } = await import('../assets/vendor/qrcode-generator/qrcode.mjs');
-  const code = qrcode(0, 'M'), canvas = $('qr');
-  code.addData(link, 'Byte');
-  code.make();
-  const n = code.getModuleCount(), c = canvas.getContext('2d');
+  let code;
+  try {
+    const { qrcode } = await import('../assets/vendor/qrcode-generator/qrcode.mjs');
+    code = qrcode(0, 'M');
+    code.addData(link, 'Byte');
+    code.make();
+  } catch (e) {
+    return;
+  }
+  if (toScan !== link) return;
+  const canvas = $('qr'), n = code.getModuleCount(), c = canvas.getContext('2d');
   canvas.width = canvas.height = (n + 8) * 8;
   c.fillStyle = '#fff'; c.fillRect(0, 0, canvas.width, canvas.width);
   c.fillStyle = '#000';
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (code.isDark(y, x)) c.fillRect((x + 4) * 8, (y + 4) * 8, 8, 8);
+  $('scan').hidden = false;
 }
 
 // What is drawn now; its tiles once the map was asked for.
@@ -111,14 +123,15 @@ const redraw = () => { if (drawing) draw($('line'), drawing.view, drawing); };
 new ResizeObserver(redraw).observe($('line'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
 
-const list = async file => addresses(await (await fetch(file, { cache: 'no-cache', signal: AbortSignal.timeout(15000) })).text());
+const list = async file => addresses(new TextDecoder().decode((await ask(file, () => 1 << 16, { cache: 'no-cache' })).bytes));
 
 // [shown]: js/track-link.js, shownTrack or shownRoute; a route's [link] alone when its line is not here.
 function show(shown, link, kind, credit, address) {
   part('shown');
-  const metres = shown?.metres ?? link.metres;
+  // Without the line, a guess is the length of all its branches.
+  const metres = shown ? shown.metres : link.guess ? null : link.metres;
   // Written by whoever made the link: as text only, without what would turn the words around it.
-  const name = (shown?.name || link.name || '').replace(/[\p{Cc}\u202A-\u202E\u2066-\u2069]/gu, '').trim();
+  const name = (shown ? shown.name : sentName(link)).replace(/[\p{Cc}\u202A-\u202E\u2066-\u2069]/gu, '').trim();
   $('name').textContent = name || (kind ?? t('web_preview'));
   say('kind', [name && kind, metres && length(metres, decimal)].filter(Boolean).join(' · '));
   say('changed', shown?.changed && t('track_link_changed'));
@@ -138,7 +151,8 @@ function show(shown, link, kind, credit, address) {
   const now = drawing = { view, start: shown.start && placeOf(view, shown.lines, shown.start), finish: shown.finish, lang };
   $('line').setAttribute('aria-label', $('name').textContent);
   redraw();
-  $('map').hidden = false;
+  // The tiles come gzipped: a browser that cannot open them (Safari before 16.4) is not offered the map.
+  $('map').hidden = !('DecompressionStream' in window);
   $('map').querySelector('span').textContent = t('web_show_map');
   $('map').disabled = false;
   $('map-credit').hidden = true;
@@ -181,9 +195,10 @@ async function open() {
   if (link.is === 'route') {
     const { id } = source(link.number);
     const route = await askSlices(link, id === 'petzl' ? [] : await list('/maps2.txt').catch(() => []));
-    // The slices do not say which of swisstopo's routes are for snowshoes: none is said to be for skis.
-    if (mine === opening) show(route && shownRoute(route, link, lang), link, id === 'ch' ? null : t('kind_ski_route'), t(CREDITS[id]), address);
-    return;
+    if (mine !== opening) return;
+    const shown = route && shownRoute(route, link, lang);
+    // Without its slice, nothing says whether a swisstopo route is for snowshoes: it is not said to be for skis.
+    return show(shown, link, id === 'ch' && !shown ? null : t(shown?.snowshoe ? 'kind_snowshoe_route' : 'kind_ski_route'), t(CREDITS[id]), address);
   }
   const opened = await askRelays(link, await list('/relays2.txt').catch(() => []));
   if (mine !== opening) return;
