@@ -1,6 +1,6 @@
 // Landing pages of the app links: page language, and on a phone a button that hands the link to the app (the universal
 // link open.siflo.app on iPhone, an intent on Android: the page shows when a camera or scanner app opens the link in a
-// browser instead of Siflo).
+// browser instead of Siflo), then without Siflo the steps « Copy the invitation », the store, « Paste » (/j, /c, /m).
 // The invitation or identity card sits in the fragment, which the browser never sends to the server.
 let saved = null;
 try { saved = localStorage.getItem('lang'); } catch (e) {}
@@ -31,4 +31,16 @@ if (location.hash && (ios || android)) {
     a.href = android ? `intent://siflo.app${link}#Intent;scheme=https;package=app.siflo;end` : 'https://open.siflo.app' + link;
     a.hidden = a.closest('[lang]').hidden;
   });
+  // The link lost in the store: copied on a tap, the app's first launch offers « Paste ». Nothing is copied without it.
+  if (navigator.clipboard && document.querySelector('.copy')) {
+    document.querySelectorAll('.paste').forEach(e => { e.hidden = false; });
+    document.querySelectorAll('.reopen').forEach(e => { e.hidden = true; });
+    document.querySelectorAll(android ? '.store[href*="apps.apple.com"]' : '.store[href*="play.google.com"]').forEach(e => { e.hidden = true; });
+    document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () =>
+      navigator.clipboard.writeText('https://siflo.app' + link).then(() => { b.textContent = '✓ ' + b.dataset.done; b.classList.add('done'); }, () => {
+        // Refused (a chat app's own browser): the page as without the copy.
+        document.querySelectorAll('.paste').forEach(e => { e.hidden = true; });
+        document.querySelectorAll('.reopen').forEach(e => { e.hidden = false; });
+      })));
+  }
 }
