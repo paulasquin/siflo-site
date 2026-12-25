@@ -40,6 +40,10 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://siflo.app/conditions/"/><xhtml:link rel="alternate" hreflang="en" href="https://siflo.app/en/terms/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://siflo.app/conditions/"/></url>
   <url><loc>https://siflo.app/en/terms/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://siflo.app/conditions/"/><xhtml:link rel="alternate" hreflang="en" href="https://siflo.app/en/terms/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://siflo.app/conditions/"/></url>
+  <url><loc>https://siflo.app/proche/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siflo.app/proche/"/><xhtml:link rel="alternate" hreflang="en" href="https://siflo.app/en/safety/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://siflo.app/proche/"/></url>
+  <url><loc>https://siflo.app/en/safety/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siflo.app/proche/"/><xhtml:link rel="alternate" hreflang="en" href="https://siflo.app/en/safety/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://siflo.app/proche/"/></url>
   <url><loc>https://siflo.app/get/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://siflo.app/presse/</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://siflo.app/suivre/</loc><lastmod>2026-11-12</lastmod></url>

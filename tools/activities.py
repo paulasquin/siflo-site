@@ -107,13 +107,13 @@ def sitemap(d: dict) -> None:
     old = (ROOT / "sitemap.xml").read_text()
     lastmod = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", old))
     pairs = [(d["PAGES"][a]["fr"]["path"], d["PAGES"][a]["en"]["path"]) for a in ("general", "canyon", "mountain", "cave", "gathering")]
-    pairs += [("/labs/", "/en/labs/"), ("/sources/", "/en/sources/"), ("/charte/", "/en/charte/"), ("/licences/", "/en/licences/"), ("/conditions/", "/en/terms/")]
+    pairs += [("/labs/", "/en/labs/"), ("/sources/", "/en/sources/"), ("/charte/", "/en/charte/"), ("/licences/", "/en/licences/"), ("/conditions/", "/en/terms/"), ("/proche/", "/en/safety/")]
     rows = []
     for fr, en_ in pairs:
         alt = (f'<xhtml:link rel="alternate" hreflang="fr" href="{SITE}{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en_}"/>'
                f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{fr}"/>')
         for path in (fr, en_):
-            rows.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{lastmod.get(SITE + path, today) if path in ('/labs/', '/en/labs/', '/sources/', '/en/sources/', '/charte/', '/en/charte/', '/licences/', '/en/licences/', '/conditions/', '/en/terms/') else today}</lastmod>\n    {alt}</url>")
+            rows.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{lastmod.get(SITE + path, today) if path in ('/labs/', '/en/labs/', '/sources/', '/en/sources/', '/charte/', '/en/charte/', '/licences/', '/en/licences/', '/conditions/', '/en/terms/', '/proche/', '/en/safety/') else today}</lastmod>\n    {alt}</url>")
     for path in ("/get/", "/presse/", "/suivre/", "/expeditions/", "/organisateurs/", "/reporters/", "/privacy/"):
         rows.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{lastmod.get(SITE + path, today)}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

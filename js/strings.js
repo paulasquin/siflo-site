@@ -219,7 +219,7 @@ export const STRINGS = {
     'fq.6q': 'How much does Siflo cost?', 'fq.6a': 'Nothing for your personal use, forever. To use messages, the talkie or calls at work, write to us first: the agreement can be free or paid. The exceptions are in our <a href="/en/terms/">terms</a>.',
     'fq.7q': 'Who develops Siflo?', 'fq.7a': 'Siflo is developed by Guardia SAS, a French company, under its <a href="https://aidiligence.eu">AI Diligence</a> brand.',
     'sp.1': 'A question, a problem, an idea?', 'sp.2': 'Write to us: we answer every message, as soon as we have signal.',
-    'foot.aria': 'Links', 'foot.labs': 'Labs', 'foot.films': 'Our films', 'foot.follow': 'Follow us', 'foot.terms': 'Terms', 'foot.privacy': 'Privacy', 'foot.licences': 'Licences', 'foot.tag': 'Be the relay.',
+    'foot.aria': 'Links', 'foot.labs': 'Labs', 'foot.films': 'Our films', 'foot.follow': 'Follow us', 'foot.safety': 'Got a return-time text?', 'foot.terms': 'Terms', 'foot.privacy': 'Privacy', 'foot.licences': 'Licences', 'foot.tag': 'Be the relay.',
     'lb.aria': 'Enlarged screenshot', 'lb.close': 'Close', 'lb.prev': 'Previous screenshot', 'lb.next': 'Next screenshot',
   },
 };

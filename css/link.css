@@ -141,6 +141,30 @@ button.store { font: inherit; color: inherit; cursor: pointer; text-align: left;
 .expeditions .actions .store img { width: 32px; height: 32px; border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .episode .play { transition: none; } }
 
+/* /proche, /en/safety: for whoever receives the return-time SMS. */
+.relative main { max-width: 640px; }
+.relative nav { margin-left: auto; font-size: .95em; }
+.relative nav a { font-weight: 400; font-size: 1em; color: var(--muted); }
+.relative h2 { display: flex; align-items: center; gap: 10px; font-size: 1.25em; margin: 1.9em 0 .5em; }
+.relative h2 svg { width: 24px; height: 24px; flex: none; fill: var(--accent); }
+.relative li { margin: .55em 0; }
+.relative ul { padding-left: 1.3em; }
+.relative .sms { margin: 1em 0; }
+.relative .sms blockquote { margin: 0; padding: 12px 16px; border-radius: 18px 18px 18px 4px; background: var(--card); border: 1px solid var(--line); line-height: 1.5; }
+.relative .sms figcaption { font-size: .85em; color: var(--muted); margin-top: .5em; }
+.relative mark { background: color-mix(in srgb, var(--accent) 20%, transparent); color: inherit; border-radius: 4px; padding: 0 3px; }
+.relative .key { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; font-weight: 600; }
+.relative .open { margin-top: 0; font-size: 1.1em; }
+.relative summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 10px 0; }
+.relative .numbers { margin: 0; }
+.relative .numbers div { display: grid; grid-template-columns: 8.5em 1fr; gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+.relative dt { font-weight: 600; }
+.relative dd { margin: 0; }
+.relative dd p { margin: 0 0 4px; }
+.relative dd small, .relative dd small a { color: var(--muted); }
+.relative .num { font-weight: 700; white-space: nowrap; }
+@media (max-width: 520px) { .relative .numbers div { grid-template-columns: 1fr; } }
+
 /* /organisateurs: the page for festival organisers (FR/EN in place, js/organisateurs.js). */
 .organizers header { position: relative; }
 .organizers .lang-switch { position: static; margin-left: auto; }

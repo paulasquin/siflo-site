@@ -119,7 +119,7 @@ def build(src: str, path: str, module: str, name: str) -> Path:
     # English readers start at the top of the policy, where the English text is.
     s = s.replace("privacy/#francais", "privacy/")
     # The English follow page and the films in English.
-    s = s.replace('href="conditions/"', 'href="en/terms/"')
+    s = s.replace('href="conditions/"', 'href="en/terms/"').replace('href="proche/"', 'href="en/safety/"')
     s = s.replace('href="suivre/"', 'href="follow/"').replace('href="expeditions/"', 'href="expeditions/?lang=en"').replace('href="reporters/"', 'href="reporters/?lang=en"')
     s = rewrite_urls(s, path, en_path)
     # The film's English poster from the start.
