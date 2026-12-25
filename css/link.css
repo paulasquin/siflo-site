@@ -229,3 +229,32 @@ button.store { font: inherit; color: inherit; cursor: pointer; text-align: left;
   .reporters details { border: 0; padding-top: 0; }
   @page { margin: 9mm 9mm; }
 }
+
+/* /t: a link to a track (js/track.js): its line, or why there is none, then the way to Siflo. */
+.track h1 { margin: .8em 0 0; overflow-wrap: anywhere; }
+.track .lead { margin: .2em 0 0; }
+.track .line { display: flex; gap: 8px; align-items: flex-start; margin: .5em 0 0; }
+.track .line svg { width: 18px; height: 18px; flex: none; margin-top: 4px; fill: var(--muted); }
+.track #line { display: block; width: 100%; aspect-ratio: 3 / 2; margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.track .map-credit { display: block; margin-top: 4px; font-size: .75em; color: var(--muted); text-align: right; text-decoration: none; }
+.track .quiet { display: flex; gap: 6px; align-items: center; justify-content: center; width: fit-content; min-height: 44px; margin: 4px auto 0; padding: 0 12px; background: none; border: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: none; cursor: pointer; }
+.track .quiet svg { width: 18px; height: 18px; fill: currentColor; }
+.track .quiet:disabled { opacity: .5; cursor: default; }
+.track #install, .track #scan { text-align: center; margin-top: 12px; }
+.track #install p { margin: .6em 0 0; font-size: .9em; color: var(--muted); }
+.track #install .open { width: 100%; margin: 0; }
+.track button.open { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.track #scan p { margin: 1.2em 0 .6em; font-weight: 600; }
+.track #qr { width: 220px; height: 220px; border-radius: 12px; image-rendering: pixelated; }
+.track .credit { font-size: .8em; color: var(--muted); margin: 1em 0 0; }
+.track #wait, .track #before { padding: 90px 0; text-align: center; color: var(--muted); }
+.track #before { display: grid; }
+.track #before p { grid-area: 1 / 1; visibility: hidden; }
+.track #before .soon { animation: track-said 19s 1s; }
+.track #before .late { animation: track-said 1s 20s forwards; }
+@keyframes track-said { from, to { visibility: visible; } }
+@media (scripting: none) { .track #before { display: none; } }
+.track #said { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 90px 6px 0; text-align: center; }
+.track #said svg { width: 40px; height: 40px; fill: var(--accent); }
+.track #said h1 { margin: 0; font-size: 1.35em; }
+.track #said p { margin: 0; color: var(--muted); }
